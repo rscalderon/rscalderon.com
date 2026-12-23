@@ -22,7 +22,7 @@ Why BYOC vs a hosted service like Blacksmith? First, there’s cost: compute cos
 | 4    | $0.008     | $0.0017                      | ~5× more         |
 | 8    | $0.016     | $0.0023                      | ~7× more         |
 
-Prices are from [Blacksmith](https://www.blacksmith.sh/pricing) and [RunsOn](https://runs-on.com/pricing/), checked in December 2026. Spot prices move.
+*Prices are from [Blacksmith](https://www.blacksmith.sh/pricing) and [RunsOn](https://runs-on.com/pricing/), checked in December 2026. Spot prices move.*
 
 The downside is typically more work and configuration, which is where [RunsOn](https://runs-on.com/) comes in. It lets you host your runners on AWS as ephemeral EC2 instances, at an ~86% compute discount vs Actions (4 vCPU x64, spot **$0.0017**/min vs github-hosted 4 vCPU $0.0120).
 
