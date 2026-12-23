@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatDate, getEssay, getEssays } from '@/lib/writing';
 import EssayBody from '../_components/EssayBody';
+import { contentType, size } from './opengraph-image';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -30,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       publishedTime: essay.date,
       authors: ['Rodrigo S. Calderon'],
+      // Next would find opengraph-image.tsx by itself, but without this essay's alt text.
+      images: [{ url: `${url}/opengraph-image`, ...size, type: contentType, alt: essay.title }],
     },
     twitter: { card: 'summary_large_image' },
   };
