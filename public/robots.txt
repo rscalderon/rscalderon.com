@@ -6,4 +6,4 @@ Disallow: /contact-info
 Allow: /
 
 # Sitemap location (Next.js will generate this automatically)
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://www.rscalderon.com/sitemap.xml

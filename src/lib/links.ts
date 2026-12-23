@@ -1,13 +1,18 @@
 export type Link = {
   /** Display label, e.g. "GitHub" */
   label: string;
-  /** Absolute URL */
+  /** Absolute URL, or a path on this site */
   href: string;
   /** Short handle shown in the terminal, e.g. "github.com/rscalderon" */
   handle: string;
 };
 
 export const links: Link[] = [
+  {
+    label: 'Writing',
+    href: '/writing',
+    handle: 'rscalderon.com/writing',
+  },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/rodrigosamourcalderon/',
@@ -17,10 +22,5 @@ export const links: Link[] = [
     label: 'GitHub',
     href: 'https://github.com/rscalderon',
     handle: 'github.com/rscalderon',
-  },
-  {
-    label: 'Medium',
-    href: 'https://medium.com/@samourcalderon',
-    handle: '@samourcalderon',
   },
 ];

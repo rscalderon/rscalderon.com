@@ -3,7 +3,7 @@ import { knowledge, MATCH_THRESHOLD, type Entry } from './knowledge';
 
 /**
  * Visible text of an answer (joins segments). The PII check must use this, not
- * the raw answer: a link href legitimately contains '@' (e.g. the Medium URL),
+ * the raw answer: a link href may legitimately contain '@' (e.g. a profile URL),
  * which isn't a leaked email address.
  */
 const answerText = (a: Entry['answer']): string =>
@@ -42,15 +42,19 @@ describe('knowledge base', () => {
     expect(MATCH_THRESHOLD).toBeLessThan(1);
   });
 
-  it('answers writing/essays questions with an "essays" link to Medium (no dead command)', () => {
+  it('answers writing/essays questions with an "essays" link to /writing (no dead command)', () => {
     const w = knowledge.find((e) => e.id === 'writing');
     expect(w).toBeDefined();
     const answer = w!.answer;
     expect(Array.isArray(answer)).toBe(true);
     if (!Array.isArray(answer)) return; // narrow for TS
     const essays = answer.find((s) => s.text.toLowerCase() === 'essays');
-    expect(essays?.href).toMatch(/medium\.com/);
+    expect(essays?.href).toBe('/writing');
     // The old copy said "Run the `writing` command" — that command no longer exists.
     expect(answer.map((s) => s.text).join('').toLowerCase()).not.toContain('command');
+  });
+
+  it('never sends anyone to Medium', () => {
+    expect(JSON.stringify(knowledge)).not.toMatch(/medium/i);
   });
 });
