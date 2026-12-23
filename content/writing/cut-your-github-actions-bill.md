@@ -68,12 +68,10 @@ Let’s dive in.
 8. **Put the runner choice behind a repository variable.** Makes it easy to revert the change. If you add this line to your workflow:
 
    ```yaml
-   runs-on: ${{ vars.CI_RUNNER == 'runs-on' && format('runs-on={0}-build/runner=2cpu-linux-x64/spot=true/extras=s3-cache', github.run_id) || 'ubuntu-latest' }}
+   runs-on: ${{ vars.CI_RUNNER == 'runs-on' && format('runs-on={0}/runner=2cpu-linux-x64/spot=true/extras=s3-cache', github.run_id) || 'ubuntu-latest' }}
    ```
 
-   then you can switch to RunsOn with `gh variable set CI_RUNNER --body runs-on --repo <org>/<repo>`, and revert to GitHub runners by running a command like `gh variable delete CI_RUNNER --repo <org>/<repo>`.
-
-   Replace `build` with a different name for each job. Jobs in the same run with identical labels can [take each other’s runners](https://runs-on.com/docs/runners/labels/). For a matrix job, add the matrix value to the name too. If your job doesn’t run on `ubuntu-latest` today, change the fallback to match.
+   then you can switch to RunsOn with `gh variable set CI_RUNNER --body runs-on --repo <org>/<repo>`, and revert to GitHub runners by running a command like `gh variable delete CI_RUNNER --repo <org>/<repo>`. If your job doesn’t run on `ubuntu-latest` today, change the fallback to match.
 
 9. **Point the cache at S3 to make the runners fast.** Add the RunsOn action as a step after checkout:
 
