@@ -15,9 +15,12 @@ function mockClipboard(writeText: () => Promise<void>) {
 describe('EssayBody', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('renders a table inside its own scrolling wrapper', () => {
+  it('renders a table inside its own scrolling wrapper, reachable by keyboard', () => {
     render(<EssayBody markdown={'| a | b |\n| - | - |\n| 1 | 2 |'} />);
-    expect(screen.getByRole('table').parentElement).toHaveClass('table-scroll');
+    const wrapper = screen.getByRole('region', { name: 'Table' });
+    expect(wrapper).toContainElement(screen.getByRole('table'));
+    expect(wrapper).toHaveClass('table-scroll');
+    expect(wrapper).toHaveAttribute('tabindex', '0');
   });
 
   it('marks a line as a table caption only when all of it is bold', () => {
@@ -27,11 +30,28 @@ describe('EssayBody', () => {
     expect(text).not.toHaveClass('bold-line');
   });
 
-  it('marks a bullet as a setting only when it starts with code', () => {
-    const { container } = render(<EssayBody markdown={'1. Step\n\n   - `Key` The value.\n   - Use `other` here.'} />);
-    const [setting, plain] = container.querySelectorAll('ul > li');
-    expect(setting).toHaveClass('setting');
-    expect(plain).not.toHaveClass('setting');
+  it('marks a list as settings only when every bullet starts with code', () => {
+    const list = (...bullets: string[]) => {
+      const { container } = render(<EssayBody markdown={bullets.map((b) => `- ${b}`).join('\n')} />);
+      return container.querySelector('ul');
+    };
+    expect(list('`Key` The value.', '`Other: false`')).toHaveClass('settings');
+    expect(list('`Key` The value.', 'Use `other` here.')).not.toHaveClass('settings');
+  });
+
+  it('links a footnote to its text and back', () => {
+    const { container } = render(<EssayBody markdown={'A claim.[^1]\n\n[^1]: The source.'} />);
+    const links = [...container.querySelectorAll('a')];
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(document.getElementById(link.getAttribute('href')!.slice(1)), link.outerHTML).not.toBeNull();
+    }
+  });
+
+  it('renders a top-level heading as h2, since the page title is the h1', () => {
+    render(<EssayBody markdown={'# Part one'} />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Part one' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
   });
 
   it('keeps the number a list starts at', () => {
@@ -70,5 +90,11 @@ describe('EssayBody', () => {
   it('does not render HTML from the Markdown', () => {
     const { container } = render(<EssayBody markdown={'<script>alert(1)</script>\n\nHi <b>there</b>'} />);
     expect(container.querySelector('script, b')).toBeNull();
+  });
+
+  it('keeps private notes in HTML comments off the page', () => {
+    const { container } = render(<EssayBody markdown={'<!-- todo -->\n\nHi <!-- todo --> there'} />);
+    expect(container).not.toHaveTextContent('todo');
+    expect(container).toHaveTextContent('Hi there');
   });
 });
