@@ -73,13 +73,21 @@ body {
 .essay strong { font-weight: 600; }
 .essay a { text-decoration: underline 1px var(--muted); text-underline-offset: 3px; }
 .essay a:hover { text-decoration-color: currentColor; }
-.essay h2, .essay h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
-.essay > * + h2 { font-size: 1.3em; margin-top: 1.7em; }
-.essay > * + h3 { margin-top: 1.7em; }
+.essay :is(h2, h3, h4) { font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
+.essay h2 { font-size: 1.3em; }
+.essay h4 { font-size: 0.94em; letter-spacing: -0.01em; color: var(--soft); }
+.essay > * + :is(h2, h3, h4) { margin-top: 1.7em; }
+.essay > :is(h2, h3, h4) + * { margin-top: 0.6em; }
+.essay > hr { border-color: var(--line); }
+.essay > * + hr, .essay > hr + * { margin-top: 2.2em; }
 .essay blockquote { border-left: 1px solid var(--muted); padding-left: 1.15em; color: var(--soft); }
+.essay blockquote > * + *, .essay li > * + * { margin-top: 0.8em; }
 
 .essay ul { list-style: disc; padding-left: 1.15em; }
 .essay ul > li + li { margin-top: 0.4em; }
+.essay ul > li:has(> p) + li { margin-top: 0.8em; }
+/* A list right after its bullet's text. */
+.essay li > :is(ul, ol):first-child { margin-top: 0.4em; }
 
 /* Numbered steps. list-item is the built-in counter, so `start` is respected. */
 .essay ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
@@ -88,15 +96,18 @@ body {
   content: counter(list-item);
   position: absolute;
   left: 0;
-  color: var(--muted);
+  color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
-.essay ol > li > * + * { margin-top: 0.8em; }
+/* Only the outer list is steps. */
+.essay li ol, .essay .footnotes ol { gap: 0.4em; }
+
+.essay .footnotes { margin-top: 2.5em; padding-top: 1.25em; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 
 /* Settings inside a step: the name on its own line, the explanation below. */
-.essay ol ul:has(> .setting) { list-style: none; padding-left: 0; display: grid; gap: 12px; }
-.essay ol ul:has(> .setting) > li { margin-top: 0; font-size: 0.94em; line-height: 1.55; color: var(--soft); }
-.essay ol .setting > code:first-child {
+.essay ol .settings { list-style: none; padding-left: 0; display: grid; gap: 12px; }
+.essay ol .settings > li { margin-top: 0; font-size: 0.94em; line-height: 1.55; color: var(--soft); }
+.essay ol .settings > li > code:first-child {
   display: block;
   padding: 0;
   background: none;
@@ -150,4 +161,5 @@ body {
 @media (max-width: 480px) {
   .essay table { font-size: 13px; }
   .essay th, .essay td { padding-right: 10px; }
+  .essay th { white-space: normal; vertical-align: bottom; }
 }
