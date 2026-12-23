@@ -30,19 +30,15 @@ On security: the control plane and the runners live in your AWS account. The Git
 
 **What you’d actually save**
 
-The compute discount isn’t the whole bill. RunsOn’s license starts at $350 a year for commercial use, and its control plane costs about $7 a month even when idle. On 2 vCPU x64 spot runners, that works out to roughly:
+RunsOn’s license (from $350/year for commercial use) and control plane (~$7/month) eat into the discount. Estimates for 2 vCPU spot, before S3 and data transfer:
 
-| GitHub Actions bill, after included usage | Saving with RunsOn |
-| ----------------------------------------- | ------------------ |
-| $43/month                                 | break-even         |
-| $100/month                                | ~48%               |
-| $250/month                                | ~69%               |
-| $500/month                                | ~76%               |
-| $1,000/month                              | ~80%               |
+| GitHub bill  | Saving     |
+| ------------ | ---------- |
+| $43/month    | break-even |
+| $250/month   | ~69%       |
+| $1,000/month | ~80%       |
 
-These are estimates from list prices. They leave out S3, data transfer, boot time, on-demand fallback and your own time.
-
-One risk to plan for: GitHub announced a $0.002/min fee on self-hosted runners, then [postponed it](https://github.com/resources/insights/2026-pricing-changes-for-github-actions) without a new date. If it comes back at that rate, the 2 vCPU compute discount drops from ~83% to ~50%.
+GitHub also [postponed](https://github.com/resources/insights/2026-pricing-changes-for-github-actions) a $0.002/min fee on self-hosted runners. If it returns, the compute discount drops to ~50%.
 
 Let’s dive in.
 
