@@ -106,8 +106,8 @@ describe('formatDate', () => {
 describe('the GitHub Actions essay', () => {
   it('loads with its title and reading time', () => {
     const essay = getEssay('cut-your-github-actions-bill');
-    expect(essay?.title).toBe('How to cut your GitHub Actions bill by 80% during the next GitHub outage');
-    expect(essay?.minutes).toBe(3);
+    expect(essay?.title).toBe('How to cut your GitHub Actions compute costs by 80%');
+    expect(essay?.minutes).toBe(5);
   });
 
   it('is undefined for an unknown slug', () => {
