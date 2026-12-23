@@ -123,12 +123,12 @@ describe('Terminal — smart fallback (ask-as-default)', () => {
     expect(askAnswer).toHaveBeenCalledWith('what is your background?');
   });
 
-  it('renders an answer that contains a link as a new-tab anchor (the essays → Medium answer)', async () => {
+  it('renders an answer that contains a link as a new-tab anchor (the essays answer)', async () => {
     askAnswer.mockResolvedValue({
       kind: 'answer',
       line: [
         { text: 'Check out my ' },
-        { text: 'essays', href: 'https://medium.com/@samourcalderon', tone: 'accent' },
+        { text: 'essays', href: '/writing', tone: 'accent' },
         { text: '.' },
       ],
     });
@@ -138,7 +138,7 @@ describe('Terminal — smart fallback (ask-as-default)', () => {
     const input = screen.getByRole('textbox');
     await user.type(input, 'do you write?{Enter}');
     const link = await screen.findByRole('link', { name: 'essays' });
-    expect(link).toHaveAttribute('href', 'https://medium.com/@samourcalderon');
+    expect(link).toHaveAttribute('href', '/writing');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });

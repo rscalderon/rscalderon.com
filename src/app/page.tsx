@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import CommandLayer from './_components/CommandLayer';
 import { links } from '@/lib/links';
 
@@ -21,15 +22,15 @@ export default function Home() {
       <div className="rsc-fade h-px w-9 bg-[var(--line)]" style={{ animationDelay: '0.4s' }} />
       <nav className="rsc-rise flex gap-[22px]" style={{ animationDelay: '0.5s' }}>
         {links.map((l) => (
-          <a
+          <Link
             key={l.label}
             href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            // Pages on this site open in the same tab.
+            {...(!l.href.startsWith('/') && { target: '_blank', rel: 'noopener noreferrer' })}
             className="rsc-underline relative pb-[3px] text-[15px] text-[var(--fg)]"
           >
             {l.label}
-          </a>
+          </Link>
         ))}
       </nav>
 

@@ -9,13 +9,13 @@ export type Entry = {
   /**
    * The curated answer. A plain string for most entries, or pre-built terminal
    * segments (a `Line`) when the answer needs a link — e.g. the essays answer
-   * links the word "essays" to Medium. Either way: no PII in the visible text.
+   * links the word "essays" to /writing. Either way: no PII in the visible text.
    */
   answer: string | Line;
 };
 
 /** Resolved once from links.ts so the URL lives in a single place. */
-const MEDIUM_HREF = links.find((l) => l.label === 'Medium')!.href;
+const WRITING_HREF = links.find((l) => l.label === 'Writing')!.href;
 
 /**
  * Cosine-similarity cut-off for "good enough" matches (normalized MiniLM embeddings).
@@ -168,7 +168,7 @@ export const knowledge: Entry[] = [
     ],
     answer: [
       { text: 'Check out my ' },
-      { text: 'essays', href: MEDIUM_HREF, tone: 'accent' },
+      { text: 'essays', href: WRITING_HREF, tone: 'accent' },
       { text: '.' },
     ],
   },
@@ -183,7 +183,7 @@ export const knowledge: Entry[] = [
       'what is your phone number',
     ],
     answer:
-      'Run the `contact` command for my details and a downloadable vCard, or `links` to find me on LinkedIn, GitHub, and Medium.',
+      'Run the `contact` command for my details and a downloadable vCard, or `links` to find my writing, LinkedIn, and GitHub.',
   },
   {
     id: 'availability',
