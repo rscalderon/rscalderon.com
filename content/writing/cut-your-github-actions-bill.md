@@ -30,7 +30,7 @@ On security: the control plane and the runners live in your AWS account. The Git
 
 **What you’d actually save**
 
-RunsOn’s license (from $350/year for commercial use) and control plane (~$7/month) eat into the discount. Estimates for 2 vCPU spot, before S3 and data transfer:
+On 2 vCPU spot, RunsOn’s compute costs ~83% less than GitHub’s ($0.0010 vs $0.0060/min). Its license (from $350/year for commercial use) and control plane (~$7/month) eat into that. Estimates before S3 and data transfer:
 
 | GitHub bill  | Saving     |
 | ------------ | ---------- |
