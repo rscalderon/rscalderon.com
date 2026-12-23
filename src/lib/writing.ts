@@ -23,6 +23,11 @@ const WORDS_PER_MINUTE = 250;
 export function parseEssay(slug: string, raw: string): Essay {
   const fail = (problem: string, cause?: unknown) => new Error(`${slug}.md: ${problem}`, { cause });
 
+  // The filename is the URL. Anything else would need encoding, and Next answers 404 for it.
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    throw fail('the filename may only have lowercase letters, numbers and single hyphens, like my-new-post.md');
+  }
+
   let file: matter.GrayMatterFile<string>;
   try {
     // Passing options turns off gray-matter's cache, which hides an error the second time.
@@ -67,8 +72,11 @@ function readingMinutes(markdown: string): number {
 
 /** Every essay, newest first. */
 export function getEssays(dir = ESSAYS_DIR): Essay[] {
-  return readdirSync(dir)
-    .filter((name) => name.endsWith('.md'))
+  const names = readdirSync(dir).filter((name) => /\.(md|markdown|mdx)$/i.test(name));
+  const misnamed = names.find((name) => !name.endsWith('.md'));
+  if (misnamed) throw new Error(`${misnamed}: essay filenames must end in .md`);
+
+  return names
     .map((name) => parseEssay(name.slice(0, -'.md'.length), readFileSync(path.join(dir, name), 'utf8')))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
