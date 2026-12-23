@@ -26,7 +26,7 @@ Prices are from [Blacksmith](https://www.blacksmith.sh/pricing) and [RunsOn](htt
 
 The downside is typically more work and configuration, which is where [RunsOn](https://runs-on.com/) comes in. It lets you host your runners on AWS as ephemeral EC2 instances, at an ~86% compute discount vs Actions (4 vCPU x64, spot **$0.0017**/min vs github-hosted 4 vCPU $0.0120).
 
-On security: the control plane and the runners live in your AWS account. The GitHub App asks for admin permission on your repos, which it uses to register runners, but not for permission to read your code. RunsOn [says](https://runs-on.com/docs/control-plane/security/) it receives a license check and usage data for each job, but not your code, secrets or logs. Review the permissions yourself before you install it.
+On security: the control plane and the runners live in your AWS account. The GitHub App asks for admin permission on your repos to register runners, but not for permission to read your code. RunsOn [says](https://runs-on.com/docs/control-plane/security/) it receives a license check and usage data for each job, but not your code, secrets or logs. Review the permissions yourself before you install it.
 
 **What you’d actually save**
 
