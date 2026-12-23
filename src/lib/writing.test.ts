@@ -56,6 +56,17 @@ describe('parseEssay', () => {
   });
 });
 
+describe('filenames', () => {
+  // The filename is the URL, and these would build but not be found there.
+  it.each(['My New Post', 'my_post', 'my-post-', 'my--post', 'café', 'v1.2'])('rejects %s.md', (slug) => {
+    expect(() => parseEssay(slug, raw(valid))).toThrow(`${slug}.md`);
+  });
+
+  it.each(['my-post', 'post2', '2026-review'])('accepts %s.md', (slug) => {
+    expect(parseEssay(slug, raw(valid)).slug).toBe(slug);
+  });
+});
+
 describe('getEssays', () => {
   let dir: string;
   beforeEach(() => {
@@ -70,6 +81,11 @@ describe('getEssays', () => {
     writeFileSync(path.join(dir, 'b-new.md'), raw({ ...valid, date: '2026-06-01' }));
     writeFileSync(path.join(dir, 'c-mid.md'), raw({ ...valid, date: '2025-12-31' }));
     expect(getEssays(dir).map((e) => e.slug)).toEqual(['b-new', 'c-mid', 'a-old']);
+  });
+
+  it.each(['post.markdown', 'post.mdx', 'post.MD'])('fails on %s instead of leaving the essay out', (name) => {
+    writeFileSync(path.join(dir, name), raw(valid));
+    expect(() => getEssays(dir)).toThrow(name);
   });
 });
 
