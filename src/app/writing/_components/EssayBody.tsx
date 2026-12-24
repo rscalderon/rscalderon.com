@@ -31,16 +31,14 @@ const components: Components = {
 
   pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
 
-  // A table of names and percentages is drawn as bars, the longest filling the width.
+  // A table of names and percentages is drawn as bars, against a line at 100%.
   table: ({ node, children }) => {
     const rows = elements(node, 'tr').map((row) => elements(row, 'td')).filter((cells) => cells.length > 0);
     const pairs = rows.every((cells) => cells.length === 2);
-    const values = pairs ? rows.map((cells) => percent(cells[1])).filter((value) => value > 0) : [];
-    const bars = values.length > 0;
+    const bars = pairs && rows.some((cells) => percent(cells[1]) > 0);
     return (
       <div
         className={bars ? 'table-scroll bars' : 'table-scroll'}
-        style={bars ? ({ '--max': Math.max(...values) } as CSSProperties) : undefined}
         role="region"
         aria-label="Table"
         tabIndex={0}

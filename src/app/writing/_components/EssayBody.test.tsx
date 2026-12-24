@@ -27,7 +27,6 @@ describe('EssayBody', () => {
     render(<EssayBody markdown={'| Bill | Saving |\n| - | - |\n| $43 | break-even |\n| $100 | ~48% |\n| $2,000 | ~82% |'} />);
     const wrapper = screen.getByRole('region', { name: 'Table' });
     expect(wrapper).toHaveClass('table-scroll', 'bars');
-    expect(wrapper.style.getPropertyValue('--max')).toBe('82');
     expect(screen.getByRole('cell', { name: '~48%' }).style.getPropertyValue('--value')).toBe('48');
     expect(screen.getByRole('cell', { name: 'break-even' })).not.toHaveClass('bar');
     expect(screen.getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['Bill', 'Saving']);
