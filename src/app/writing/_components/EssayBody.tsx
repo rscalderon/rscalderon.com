@@ -1,7 +1,7 @@
-import type { CSSProperties } from 'react';
 import Markdown, { type Components, type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import CodeBlock from './CodeBlock';
+import SavingsChart from './SavingsChart';
 
 type Node = NonNullable<ExtraProps['node']>;
 
@@ -15,13 +15,13 @@ type Child = Node['children'][number];
 const text = (node: Child): string =>
   node.type === 'text' ? node.value : node.type === 'element' ? node.children.map(text).join('') : '';
 
-// The number in a cell that holds only a percentage, such as "~48%".
-const percent = (cell: Child) => Number(/^~?(\d+)%$/.exec(text(cell).trim())?.[1] ?? NaN);
-
-const elements = (node: Node | undefined, tagName: string): Node[] =>
-  node?.children.flatMap((child) =>
-    child.type !== 'element' ? [] : child.tagName === tagName ? [child] : elements(child, tagName),
-  ) ?? [];
+/** The text of each cell, row by row. */
+const cells = (node: Node | undefined): string[][] =>
+  node?.children.flatMap((child) => {
+    if (child.type !== 'element') return [];
+    if (child.tagName !== 'tr') return cells(child);
+    return [child.children.filter((cell) => cell.type === 'element').map((cell) => text(cell).trim())];
+  }) ?? [];
 
 // The class names set here are styled under `.essay` in globals.css. They mark what CSS
 // alone can't see: `:first-child` and `:only-child` ignore the text around an element.
@@ -31,29 +31,21 @@ const components: Components = {
 
   pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
 
-  // A table of names and percentages is drawn as bars, the longest filling the width.
   table: ({ node, children }) => {
-    const rows = elements(node, 'tr').map((row) => elements(row, 'td')).filter((cells) => cells.length > 0);
-    const pairs = rows.every((cells) => cells.length === 2);
-    const values = pairs ? rows.map((cells) => percent(cells[1])).filter((value) => value > 0) : [];
-    const bars = values.length > 0;
+    // Only a table with exactly these headers is drawn as the savings curve.
+    const [headers, ...rows] = cells(node);
+    if (headers?.join(' | ') === 'GitHub bill | Net saving') {
+      return (
+        <SavingsChart points={rows.map(([bill, label]) => ({ bill, label }))}>
+          <table>{children}</table>
+        </SavingsChart>
+      );
+    }
     return (
-      <div
-        className={bars ? 'table-scroll bars' : 'table-scroll'}
-        style={bars ? ({ '--max': Math.max(...values) } as CSSProperties) : undefined}
-        role="region"
-        aria-label="Table"
-        tabIndex={0}
-      >
+      <div className="table-scroll" role="region" aria-label="Table" tabIndex={0}>
         <table>{children}</table>
       </div>
     );
-  },
-
-  td: ({ node, ...props }) => {
-    const value = node ? percent(node) : NaN;
-    if (!(value > 0)) return <td {...props} />;
-    return <td {...props} className="bar" style={{ ...props.style, '--value': value } as CSSProperties} />;
   },
 
   // A line that is all bold becomes the caption of a table right after it.
