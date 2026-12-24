@@ -30,7 +30,7 @@ On security: the control plane and the runners live in your AWS account. The Git
 
 **What you’d actually save**
 
-On 2 vCPU spot, RunsOn’s compute costs ~83% less than GitHub’s ($0.0010 vs $0.0060/min). Its license (from $350/year for commercial use) and control plane (about $7/month) eat into that. Estimates before S3 and data transfer:
+On 2 vCPU spot, RunsOn’s compute costs ~83% less than GitHub’s ($0.0010 vs $0.0060/min). Its license (from $350/year for commercial use) and control plane (about $7/month) eat into that. The license price rises with job count; the chart assumes 10-minute jobs. Estimates before S3 and data transfer:
 
 **Net saving by monthly GitHub bill**
 
@@ -39,9 +39,8 @@ On 2 vCPU spot, RunsOn’s compute costs ~83% less than GitHub’s ($0.0010 vs $
 | $43         | break-even |
 | $100        | ~48%       |
 | $250        | ~69%       |
-| $500        | ~76%       |
 | $1,000      | ~80%       |
-| $2,000      | ~82%       |
+| $10,000     | ~82%       |
 
 GitHub also [postponed](https://github.com/resources/insights/2026-pricing-changes-for-github-actions) a $0.002/min fee on self-hosted runners. If it returns, the compute discount drops to ~50%.
 
