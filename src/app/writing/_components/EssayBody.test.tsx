@@ -23,6 +23,26 @@ describe('EssayBody', () => {
     expect(wrapper).toHaveAttribute('tabindex', '0');
   });
 
+  it('draws a table of names and percentages as bars, and keeps it a table', () => {
+    render(<EssayBody markdown={'| Bill | Saving |\n| - | - |\n| $43 | break-even |\n| $100 | ~48% |\n| $2,000 | ~82% |'} />);
+    const wrapper = screen.getByRole('region', { name: 'Table' });
+    expect(wrapper).toHaveClass('table-scroll', 'bars');
+    expect(wrapper.style.getPropertyValue('--max')).toBe('82');
+    expect(screen.getByRole('cell', { name: '~48%' }).style.getPropertyValue('--value')).toBe('48');
+    expect(screen.getByRole('cell', { name: 'break-even' })).not.toHaveClass('bar');
+    expect(screen.getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['Bill', 'Saving']);
+    expect(screen.getByRole('row', { name: '$100 ~48%' })).toBeInTheDocument();
+  });
+
+  it.each([
+    ['other values', '| a | b |\n| - | - |\n| 1 | $2 |'],
+    ['one column', '| a |\n| - |\n| 20% |'],
+    ['more columns', '| a | b | c |\n| - | - | - |\n| 1 | 20% | x |'],
+  ])('leaves a table with %s as a plain table', (_, markdown) => {
+    render(<EssayBody markdown={markdown} />);
+    expect(screen.getByRole('region', { name: 'Table' })).not.toHaveClass('bars');
+  });
+
   it('marks a line as a table caption only when all of it is bold', () => {
     const { container } = render(<EssayBody markdown={'**Prices**\n\nSome **bold** text.'} />);
     const [prices, text] = container.querySelectorAll('p');
