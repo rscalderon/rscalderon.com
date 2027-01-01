@@ -70,13 +70,7 @@ The worksheet asks five questions. Here’s one filled in for a made-up furnitur
 | 2. Metric | What number will tell us it improved, and where is it today? | Average days from request to quote. Today: 4. |
 | 3. How AI could help | Does it need to predict, optimize, see, or converse? Or are we not sure? | Converse: read the customer’s email and draft a quote for a salesperson to review. |
 | 4. Owner | Which person is responsible? Not which department. | Ana, sales manager |
-| 5. Data | Do we not have it, have it but scattered, or have it in good shape? So what comes first? | Scattered. First step: put the three price lists in one place. |
-
-Three details do most of the work:
-
-- **The problem has two halves.** Asking what it costs shows why it’s worth fixing.
-- **“Not sure” is a valid answer about AI.** Teams need to understand their problem, not the technology. In this example, a single price list might fix most of it without any AI.
-- **The data question gives you the first step.** If you don’t have the data, start measuring. If it’s scattered, bring it together. If it’s in good shape, run a small test.
+| 5. Data | Do we not have it, have it but scattered, or have it in good shape? | Scattered. First step: put the three price lists in one place. |
 
 ### After the workshop
 
@@ -94,7 +88,7 @@ I could have given a basic talk about LLMs and agents, covered what Anthropic an
 
 ## What I’d do differently
 
-**I’d say clearly that AI is only one way to fix a manual process.** Not mentioning plain old software was a mistake. When you start from problems instead of technology, a lot of what comes up doesn’t need AI at all. A simple, rules-based system is often cheaper, faster to build, and easier to trust.
+**I’d say clearly that AI is only one way to fix a manual process.** When you start from problems instead of technology, a lot of what comes up doesn’t need AI at all. A simple, rules-based system is often cheaper, faster to build, and easier to trust.
 
 Next time, I’d have teams ask one question before picking a tool: can you write down the rules? If you can, start with traditional software. If you can’t, choosing between machine learning, language models, and agents deserves its own essay.
 
