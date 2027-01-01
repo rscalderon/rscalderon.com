@@ -12,7 +12,7 @@ export const dynamic = 'force-static';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: shortName,
-  description: 'Full-Stack AI Engineer based in Miami.',
+  description: 'AI Engineer based in Miami.',
   twitter: { card: 'summary_large_image' },
   // Every page inherits what is here, so a canonical or og:url belongs in the page itself.
 };

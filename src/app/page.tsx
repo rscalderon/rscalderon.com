@@ -8,14 +8,14 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = pageMetadata(`${shortName} — Full-Stack AI Engineer in Miami`, description, '/');
+export const metadata: Metadata = pageMetadata(`${shortName} — AI Engineer in Miami`, description, '/');
 
 export default function Home() {
   return (
     <main className="relative flex min-h-svh flex-col items-center justify-center gap-[18px] px-8 py-16 text-center">
       <JsonLd data={homeJsonLd()} />
       <p className="rsc-rise text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]" style={{ animationDelay: '0.05s' }}>
-        Miami
+        AI Engineer
       </p>
       <h1
         className="rsc-rise text-[clamp(30px,5vw,46px)] font-semibold tracking-[-0.038em] leading-[1.02]"
@@ -23,17 +23,14 @@ export default function Home() {
       >
         {shortName}
       </h1>
-      <p className="rsc-rise max-w-[380px] text-base text-[var(--muted)]" style={{ animationDelay: '0.27s' }}>
-        Full-Stack AI Engineer
-      </p>
       <p
-        className="rsc-rise max-w-[460px] text-pretty text-[15px] leading-[1.6] text-[var(--soft)]"
-        style={{ animationDelay: '0.4s' }}
+        className="rsc-rise max-w-[460px] text-balance text-[15px] leading-[1.6] text-[var(--soft)]"
+        style={{ animationDelay: '0.27s' }}
       >
         {intro}
       </p>
-      <div className="rsc-fade h-px w-9 bg-[var(--line)]" style={{ animationDelay: '0.5s' }} />
-      <nav className="rsc-rise flex flex-wrap justify-center gap-x-[22px] gap-y-2 max-[360px]:gap-x-4" style={{ animationDelay: '0.6s' }}>
+      <div className="rsc-fade h-px w-9 bg-[var(--line)]" style={{ animationDelay: '0.4s' }} />
+      <nav className="rsc-rise flex flex-wrap justify-center gap-x-[22px] gap-y-2 max-[360px]:gap-x-4" style={{ animationDelay: '0.5s' }}>
         {links.map((l) => (
           <Link
             key={l.label}
