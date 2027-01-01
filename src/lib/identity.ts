@@ -8,7 +8,7 @@ export const fullName = 'Rodrigo Samour Calderon';
 
 export const siteUrl = 'https://www.rscalderon.com';
 
-const role = `I’m ${fullName}, an AI Engineer based in Miami. I’m the Application Lead at OutRival`;
+const role = `I’m an AI Engineer based in Miami and the Application Lead at OutRival`;
 /** On the homepage. */
 export const intro = `${role}.`;
 /** On /about and in the terminal's `about`. */
