@@ -43,8 +43,14 @@ describe('ask engine', () => {
   it('returns the curated answer for a matching question', async () => {
     const engine = makeEngine();
     await engine.init();
-    expect(await engine.answer('what about the cat?')).toEqual({ kind: 'answer', line: [{ text: 'Meow.' }] });
-    expect(await engine.answer('the dog please')).toEqual({ kind: 'answer', line: [{ text: 'Woof.' }] });
+    expect(await engine.answer('what about the cat?')).toEqual({
+      kind: 'answer',
+      line: [{ text: 'Meow.' }],
+    });
+    expect(await engine.answer('the dog please')).toEqual({
+      kind: 'answer',
+      line: [{ text: 'Woof.' }],
+    });
   });
 
   it('returns a pre-built line answer (segments with a link) unchanged', async () => {
@@ -59,7 +65,10 @@ describe('ask engine', () => {
   it('routes a matching intent phrase to its command', async () => {
     const engine = makeEngine();
     await engine.init();
-    expect(await engine.answer('the places you visit')).toEqual({ kind: 'command', command: 'travel' });
+    expect(await engine.answer('the places you visit')).toEqual({
+      kind: 'command',
+      command: 'travel',
+    });
   });
 
   it('returns nomatch when nothing is similar enough', async () => {
@@ -81,7 +90,13 @@ describe('readDownloadProgress', () => {
     // transformers.js emits a per-file 'progress' (0-100 for THAT file) alongside
     // the aggregate. Honoring it is what made the bar reset to 0 on each new file.
     expect(
-      readDownloadProgress({ status: 'progress', file: 'tokenizer.json', progress: 100, loaded: 5, total: 5 }),
+      readDownloadProgress({
+        status: 'progress',
+        file: 'tokenizer.json',
+        progress: 100,
+        loaded: 5,
+        total: 5,
+      }),
     ).toBeNull();
   });
 
@@ -92,7 +107,9 @@ describe('readDownloadProgress', () => {
   });
 
   it('reports 0 at the start of the aggregate download', () => {
-    expect(readDownloadProgress({ status: 'progress_total', progress: 0, loaded: 0, total: 23 })).toBe(0);
+    expect(
+      readDownloadProgress({ status: 'progress_total', progress: 0, loaded: 0, total: 23 }),
+    ).toBe(0);
   });
 
   it('clamps out-of-range aggregate values into 0..100', () => {

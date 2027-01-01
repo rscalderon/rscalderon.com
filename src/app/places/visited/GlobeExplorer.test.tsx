@@ -34,7 +34,9 @@ describe('GlobeExplorer', () => {
   it('lists every place as a button', () => {
     render(<GlobeExplorer />);
     for (const p of PLACES) {
-      expect(screen.getByRole('button', { name: new RegExp(`^${p.city}`, 'i') })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: new RegExp(`^${p.city}`, 'i') }),
+      ).toBeInTheDocument();
     }
   });
 

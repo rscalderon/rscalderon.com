@@ -13,14 +13,20 @@ const startsWith = (node: Node | undefined, tagName: string) => {
 type Child = Node['children'][number];
 
 const text = (node: Child): string =>
-  node.type === 'text' ? node.value : node.type === 'element' ? node.children.map(text).join('') : '';
+  node.type === 'text'
+    ? node.value
+    : node.type === 'element'
+      ? node.children.map(text).join('')
+      : '';
 
 /** The text of each cell, row by row. */
 const cells = (node: Node | undefined): string[][] =>
   node?.children.flatMap((child) => {
     if (child.type !== 'element') return [];
     if (child.tagName !== 'tr') return cells(child);
-    return [child.children.filter((cell) => cell.type === 'element').map((cell) => text(cell).trim())];
+    return [
+      child.children.filter((cell) => cell.type === 'element').map((cell) => text(cell).trim()),
+    ];
   }) ?? [];
 
 // The class names set here are styled under `.essay` in globals.css. They mark what CSS

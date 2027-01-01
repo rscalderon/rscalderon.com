@@ -11,7 +11,8 @@ export type AskResult =
   | { kind: 'nomatch' };
 
 /** Normalize a curated answer (plain string, or pre-built segments) into a terminal line. */
-const toLine = (answer: string | Line): Line => (typeof answer === 'string' ? [{ text: answer }] : answer);
+const toLine = (answer: string | Line): Line =>
+  typeof answer === 'string' ? [{ text: answer }] : answer;
 
 /** Turns text into a normalized embedding vector. */
 export type Embedder = (text: string) => Promise<Float32Array>;

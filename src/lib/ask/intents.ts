@@ -22,19 +22,39 @@ export type CommandIntent = {
 export const commandIntents: CommandIntent[] = [
   {
     command: 'help',
-    phrases: ['what can I do here', 'show me everything', 'list the commands', 'what are my options'],
+    phrases: [
+      'what can I do here',
+      'show me everything',
+      'list the commands',
+      'what are my options',
+    ],
   },
   {
     command: 'links',
-    phrases: ['where can I find you online', 'your social media', 'linkedin and github', 'how do I follow you'],
+    phrases: [
+      'where can I find you online',
+      'your social media',
+      'linkedin and github',
+      'how do I follow you',
+    ],
   },
   {
     command: 'contact',
-    phrases: ['how do I get in touch', 'show me your contact details', 'save your contact card', 'send you a message'],
+    phrases: [
+      'how do I get in touch',
+      'show me your contact details',
+      'save your contact card',
+      'send you a message',
+    ],
   },
   {
     command: 'theme',
-    phrases: ['switch to dark mode', 'turn on light mode', 'change the theme', 'toggle dark and light'],
+    phrases: [
+      'switch to dark mode',
+      'turn on light mode',
+      'change the theme',
+      'toggle dark and light',
+    ],
   },
   {
     command: 'game',
@@ -42,6 +62,11 @@ export const commandIntents: CommandIntent[] = [
   },
   {
     command: 'travel',
-    phrases: ['where have you traveled', 'places you have been', 'your travels', 'where have you been'],
+    phrases: [
+      'where have you traveled',
+      'places you have been',
+      'your travels',
+      'where have you been',
+    ],
   },
 ];

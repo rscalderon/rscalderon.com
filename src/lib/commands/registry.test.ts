@@ -37,6 +37,6 @@ describe('runCommand', () => {
   });
   it('returns a not-found line for unknown commands', () => {
     const out = runCommand(reg, 'nope', ctx);
-    expect(out[0][0].text).toContain("command not found: nope");
+    expect(out[0][0].text).toContain('command not found: nope');
   });
 });

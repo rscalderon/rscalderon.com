@@ -14,7 +14,10 @@ const words = (n: number) => Array(n).fill('word').join(' ');
 
 describe('parseEssay', () => {
   it('reads the fields, trimmed, with the date as written', () => {
-    const essay = parseEssay('my-post', raw({ ...valid, title: '"  My post "', summary: '" What it is about.  "' }));
+    const essay = parseEssay(
+      'my-post',
+      raw({ ...valid, title: '"  My post "', summary: '" What it is about.  "' }),
+    );
     expect(essay).toMatchObject({ slug: 'my-post', ...valid });
     expect(essay.body.trim()).toBe('Hello.');
   });
@@ -23,15 +26,18 @@ describe('parseEssay', () => {
     expect(parseEssay('my-post', raw({ ...valid, date: "'2026-12-22'" })).date).toBe('2026-12-22');
   });
 
-  it.each(['title', 'date', 'summary'])('names the file and field when %s is missing or blank', (field) => {
-    const missing: Record<string, string> = { ...valid };
-    delete missing[field];
-    for (const fields of [missing, { ...valid, [field]: '' }, { ...valid, [field]: '"  "' }]) {
-      const parse = () => parseEssay('my-post', raw(fields));
-      expect(parse).toThrow(/my-post\.md/);
-      expect(parse).toThrow(new RegExp(field));
-    }
-  });
+  it.each(['title', 'date', 'summary'])(
+    'names the file and field when %s is missing or blank',
+    (field) => {
+      const missing: Record<string, string> = { ...valid };
+      delete missing[field];
+      for (const fields of [missing, { ...valid, [field]: '' }, { ...valid, [field]: '"  "' }]) {
+        const parse = () => parseEssay('my-post', raw(fields));
+        expect(parse).toThrow(/my-post\.md/);
+        expect(parse).toThrow(new RegExp(field));
+      }
+    },
+  );
 
   // YAML rolls an impossible date over to a real one, so 2026-13-45 must be caught as written.
   it.each(['soon', '2026-13-45', '2026-02-30'])('rejects the date %s', (date) => {
@@ -51,16 +57,21 @@ describe('parseEssay', () => {
     expect(minutes('')).toBe(1);
     expect(minutes(words(250))).toBe(1);
     expect(minutes(words(251))).toBe(2);
-    expect(minutes(`${words(250)}\n\n1. Step\n\n   \`\`\`yaml\n   ${words(300)}\n   \`\`\``)).toBe(2);
+    expect(minutes(`${words(250)}\n\n1. Step\n\n   \`\`\`yaml\n   ${words(300)}\n   \`\`\``)).toBe(
+      2,
+    );
     expect(minutes(`${words(200)}\n\n\`\`\`\n${words(300)}\n\`\`\``)).toBe(1);
   });
 });
 
 describe('filenames', () => {
   // The filename is the URL, and these would build but not be found there.
-  it.each(['My New Post', 'my_post', 'my-post-', 'my--post', 'café', 'v1.2'])('rejects %s.md', (slug) => {
-    expect(() => parseEssay(slug, raw(valid))).toThrow(`${slug}.md`);
-  });
+  it.each(['My New Post', 'my_post', 'my-post-', 'my--post', 'café', 'v1.2'])(
+    'rejects %s.md',
+    (slug) => {
+      expect(() => parseEssay(slug, raw(valid))).toThrow(`${slug}.md`);
+    },
+  );
 
   it.each(['my-post', 'post2', '2026-review'])('accepts %s.md', (slug) => {
     expect(parseEssay(slug, raw(valid)).slug).toBe(slug);
@@ -83,10 +94,13 @@ describe('getEssays', () => {
     expect(getEssays(dir).map((e) => e.slug)).toEqual(['b-new', 'c-mid', 'a-old']);
   });
 
-  it.each(['post.markdown', 'post.mdx', 'post.MD'])('fails on %s instead of leaving the essay out', (name) => {
-    writeFileSync(path.join(dir, name), raw(valid));
-    expect(() => getEssays(dir)).toThrow(name);
-  });
+  it.each(['post.markdown', 'post.mdx', 'post.MD'])(
+    'fails on %s instead of leaving the essay out',
+    (name) => {
+      writeFileSync(path.join(dir, name), raw(valid));
+      expect(() => getEssays(dir)).toThrow(name);
+    },
+  );
 });
 
 describe('formatDate', () => {
@@ -121,5 +135,7 @@ it('no essay has curly quotes inside code', () => {
     expect(code.join('\n'), slug).not.toMatch(/[‘’“”]/);
   }
   // The pattern above does find code in the real files.
-  expect(readFileSync('content/writing/cut-your-github-actions-bill.md', 'utf8')).toMatch(/```yaml/);
+  expect(readFileSync('content/writing/cut-your-github-actions-bill.md', 'utf8')).toMatch(
+    /```yaml/,
+  );
 });

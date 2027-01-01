@@ -14,7 +14,9 @@ function makeCtx(over: Partial<CommandContext> = {}): CommandContext {
     getTheme: () => 'light',
     clear: vi.fn(),
     open: vi.fn(),
-    links: [{ label: 'GitHub', href: 'https://github.com/rscalderon', handle: 'github.com/rscalderon' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/rscalderon', handle: 'github.com/rscalderon' },
+    ],
     commands: coreCommands.map((c) => ({ name: c.name, description: c.description, soon: c.soon })),
     ...over,
   };
@@ -22,7 +24,10 @@ function makeCtx(over: Partial<CommandContext> = {}): CommandContext {
 
 describe('core commands', () => {
   it('about gives the full bio', () => {
-    const text = (byName('about').run(makeCtx(), []) as Line[]).flat().map((s) => s.text).join('\n');
+    const text = (byName('about').run(makeCtx(), []) as Line[])
+      .flat()
+      .map((s) => s.text)
+      .join('\n');
     expect(text).toContain(
       'I’m Rodrigo Samour Calderon, an AI Engineer based in Miami. I’m the Application Lead at OutRival, and before that I was a product engineer at Wander, a founding engineer at Tatem (acquired by Wander), and a founding engineer at Aria Music. Previously, I was a management consultant at EY-Parthenon and a chief of staff to the CEO at Lactolac.',
     );
@@ -35,7 +40,11 @@ describe('core commands', () => {
   });
 
   it('help lists the live commands but not the removed ask or writing commands', () => {
-    const text = byName('help').run(makeCtx(), []).flat().map((s) => s.text).join('\n');
+    const text = byName('help')
+      .run(makeCtx(), [])
+      .flat()
+      .map((s) => s.text)
+      .join('\n');
     expect(text).toContain('about');
     expect(text).toContain('travel');
     expect(text).toContain('game');
@@ -56,7 +65,12 @@ describe('core commands', () => {
     const setTheme = vi.fn();
     const out = byName('theme').run(makeCtx({ getTheme: () => 'light', setTheme }), []);
     expect(setTheme).toHaveBeenCalledWith('dark');
-    expect(out.flat().map((s) => s.text).join(' ')).toContain('dark');
+    expect(
+      out
+        .flat()
+        .map((s) => s.text)
+        .join(' '),
+    ).toContain('dark');
   });
 
   it('clear calls ctx.clear and prints nothing', () => {

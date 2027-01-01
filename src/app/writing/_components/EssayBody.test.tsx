@@ -32,7 +32,9 @@ describe('EssayBody', () => {
 
   it('marks a list as settings only when every bullet starts with code', () => {
     const list = (...bullets: string[]) => {
-      const { container } = render(<EssayBody markdown={bullets.map((b) => `- ${b}`).join('\n')} />);
+      const { container } = render(
+        <EssayBody markdown={bullets.map((b) => `- ${b}`).join('\n')} />,
+      );
       return container.querySelector('ul');
     };
     expect(list('`Key` The value.', '`Other: false`')).toHaveClass('settings');
@@ -44,7 +46,10 @@ describe('EssayBody', () => {
     const links = [...container.querySelectorAll('a')];
     expect(links).toHaveLength(2);
     for (const link of links) {
-      expect(document.getElementById(link.getAttribute('href')!.slice(1)), link.outerHTML).not.toBeNull();
+      expect(
+        document.getElementById(link.getAttribute('href')!.slice(1)),
+        link.outerHTML,
+      ).not.toBeNull();
     }
   });
 
@@ -88,12 +93,16 @@ describe('EssayBody', () => {
   });
 
   it('does not render HTML from the Markdown', () => {
-    const { container } = render(<EssayBody markdown={'<script>alert(1)</script>\n\nHi <b>there</b>'} />);
+    const { container } = render(
+      <EssayBody markdown={'<script>alert(1)</script>\n\nHi <b>there</b>'} />,
+    );
     expect(container.querySelector('script, b')).toBeNull();
   });
 
   it('keeps private notes in HTML comments off the page', () => {
-    const { container } = render(<EssayBody markdown={'<!-- todo -->\n\nHi <!-- todo --> there'} />);
+    const { container } = render(
+      <EssayBody markdown={'<!-- todo -->\n\nHi <!-- todo --> there'} />,
+    );
     expect(container).not.toHaveTextContent('todo');
     expect(container).toHaveTextContent('Hi there');
   });

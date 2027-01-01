@@ -67,7 +67,12 @@ describe('essayJsonLd', () => {
       url,
       mainEntityOfPage: url,
       inLanguage: 'en',
-      author: { '@type': 'Person', '@id': PERSON, name: 'Rodrigo S. Calderon', url: 'https://www.rscalderon.com' },
+      author: {
+        '@type': 'Person',
+        '@id': PERSON,
+        name: 'Rodrigo S. Calderon',
+        url: 'https://www.rscalderon.com',
+      },
       isPartOf: { '@id': WEBSITE },
     });
     expect(data).not.toHaveProperty('dateModified');

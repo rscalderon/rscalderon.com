@@ -10,7 +10,11 @@ const contactInfo = [
   { label: 'Phone:', value: '+1-786-519-4074' },
   { label: 'Email:', value: 'carry_overage.8k@icloud.com' },
   { label: 'GitHub:', value: 'rscalderon', url: 'https://github.com/rscalderon' },
-  { label: 'LinkedIn:', value: 'rodrigosamourcalderon', url: 'https://www.linkedin.com/in/rodrigosamourcalderon' },
+  {
+    label: 'LinkedIn:',
+    value: 'rodrigosamourcalderon',
+    url: 'https://www.linkedin.com/in/rodrigosamourcalderon',
+  },
 ];
 
 const vCard = [
@@ -42,15 +46,20 @@ export default function Home() {
   }, []);
 
   return (
-    <div className='flex flex-col items-center justify-center p-8 min-h-screen'>
-      <main className='flex flex-col gap-4 row-start-2 items-center'>
-        <h1 className='text-3xl font-semibold'>Rodrigo Samour Calderon</h1>
-        <ol className='flex w-full flex-col list-inside text-start sm:text-left'>
+    <div className="flex flex-col items-center justify-center p-8 min-h-screen">
+      <main className="flex flex-col gap-4 row-start-2 items-center">
+        <h1 className="text-3xl font-semibold">Rodrigo Samour Calderon</h1>
+        <ol className="flex w-full flex-col list-inside text-start sm:text-left">
           {contactInfo.map(({ label, value, url }) => (
-            <li key={label} className='flex justify-between space-x-1'>
-              <p className='font-medium'>{label}</p>
+            <li key={label} className="flex justify-between space-x-1">
+              <p className="font-medium">{label}</p>
               {url ? (
-                <Link href={url} target='_blank' rel='noopener noreferrer' className='hover:underline'>
+                <Link
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
                   {value}
                 </Link>
               ) : (
@@ -62,9 +71,9 @@ export default function Home() {
         <a
           className={`m-8 p-4 rounded-full shadow bg-slate-100 text-semibold text-black inline-block ${!vCardUrl ? 'pointer-events-none opacity-50' : ''}`}
           href={vCardUrl || '#'}
-          download='Rodrigo_Samour_Calderon.vcf'
-          target='_blank'
-          rel='noopener noreferrer'
+          download="Rodrigo_Samour_Calderon.vcf"
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={(e) => {
             if (!vCardUrl) {
               e.preventDefault();
@@ -75,8 +84,8 @@ export default function Home() {
         </a>
       </main>
       <Link
-        className='flex justify-center absolute bottom-8 text-xs gap-2 hover:underline hover:underline-offset-4 text-secondary'
-        href='/'
+        className="flex justify-center absolute bottom-8 text-xs gap-2 hover:underline hover:underline-offset-4 text-secondary"
+        href="/"
       >
         Go to main page
       </Link>

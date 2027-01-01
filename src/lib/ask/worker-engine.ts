@@ -1,9 +1,7 @@
 import type { AskEngine, AskResult } from './engine';
 
 /** Messages the main thread sends into the worker. */
-export type MainToWorker =
-  | { type: 'init' }
-  | { type: 'answer'; id: number; question: string };
+export type MainToWorker = { type: 'init' } | { type: 'answer'; id: number; question: string };
 
 /** Messages the worker sends back to the main thread. */
 export type WorkerToMain =
@@ -40,7 +38,10 @@ export interface WorkerHandle {
 export function createWorkerAskEngine(spawn: () => WorkerHandle): AskEngine {
   const worker = spawn();
   let nextId = 1;
-  const pending = new Map<number, { resolve: (r: AskResult) => void; reject: (e: Error) => void }>();
+  const pending = new Map<
+    number,
+    { resolve: (r: AskResult) => void; reject: (e: Error) => void }
+  >();
   let onProgress: ((pct: number) => void) | undefined;
   let settleInit: { resolve: () => void; reject: (e: Error) => void } | null = null;
 

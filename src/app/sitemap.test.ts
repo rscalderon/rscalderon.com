@@ -3,7 +3,8 @@ import { getEssays } from '@/lib/writing';
 import sitemap from './sitemap';
 
 describe('sitemap', () => {
-  const entry = (path: string) => sitemap().find((e) => e.url === `https://www.rscalderon.com${path}`);
+  const entry = (path: string) =>
+    sitemap().find((e) => e.url === `https://www.rscalderon.com${path}`);
 
   it('lists home, about, places/visited and the writing section', () => {
     expect(entry('')).toBeDefined();

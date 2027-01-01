@@ -6,7 +6,11 @@ import { currentTheme } from '@/lib/theme';
 import { prefersReducedMotion } from '@/lib/motion';
 import type { FocusAngles } from '@/lib/travel';
 
-export type GlobeMarker = { location: [number, number]; size: number; color?: [number, number, number] };
+export type GlobeMarker = {
+  location: [number, number];
+  size: number;
+  color?: [number, number, number];
+};
 
 type ThemeColors = {
   dark: number;
@@ -18,8 +22,20 @@ type ThemeColors = {
 
 // Starting values — calibrated visually afterward. Tweak freely.
 const COLORS: Record<'light' | 'dark', ThemeColors> = {
-  light: { dark: 0, baseColor: [0.62, 0.62, 0.6], markerColor: [0.86, 0.55, 0.1], glowColor: [1, 1, 1], mapBrightness: 1.1 },
-  dark: { dark: 1, baseColor: [0.26, 0.26, 0.29], markerColor: [0.92, 0.6, 0.14], glowColor: [0.06, 0.06, 0.08], mapBrightness: 5 },
+  light: {
+    dark: 0,
+    baseColor: [0.62, 0.62, 0.6],
+    markerColor: [0.86, 0.55, 0.1],
+    glowColor: [1, 1, 1],
+    mapBrightness: 1.1,
+  },
+  dark: {
+    dark: 1,
+    baseColor: [0.26, 0.26, 0.29],
+    markerColor: [0.92, 0.6, 0.14],
+    glowColor: [0.06, 0.06, 0.08],
+    mapBrightness: 5,
+  },
 };
 
 export default function Globe({
