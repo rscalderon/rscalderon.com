@@ -4,7 +4,7 @@ date: 2027-01-01
 summary: Start from problems, not technology, with a 35-minute workshop and worksheet you can copy.
 ---
 
-I recently ran an AI workshop for a client in Latin America, a large food manufacturer. The executive team was skeptical of the hype, but very interested in making the most of AI.
+I recently ran an AI workshop for a large Latin American client. The executive team was skeptical of the hype, but very interested in making the most of AI.
 
 They had the usual questions. How do we use it while keeping our data safe? How can it help us make better decisions or automate manual work? And there’s the question everyone has but few ask: how do I make sure AI doesn’t make me irrelevant, and instead helps me get seen and promoted?
 
@@ -42,7 +42,7 @@ Crawl, walk, run:
 - **Walk:** models hosted in your own cloud account, such as [Amazon Bedrock](https://aws.amazon.com/bedrock/faqs/).
 - **Run:** open models on your own hardware.
 
-The biggest risk is an employee pasting a price list into a free or personal account because there’s no approved tool.
+The biggest risk is an employee pasting a price list into a free or personal account when there’s no approved tool.
 
 ## 4. How do we make it work?
 
@@ -74,7 +74,7 @@ The worksheet asks five questions. Here’s one filled in for a made-up furnitur
 
 Three details do most of the work:
 
-- **The problem has two halves.** Asking what it costs turns a complaint into something worth fixing.
+- **The problem has two halves.** Asking what it costs shows why it’s worth fixing.
 - **“Not sure” is a valid answer about AI.** Teams need to understand their problem, not the technology. In this example, a single price list might fix most of it without any AI.
 - **The data question gives you the first step.** If you don’t have the data, start measuring. If it’s scattered, bring it together. If it’s in good shape, run a small test.
 
@@ -94,7 +94,7 @@ I could have given a basic talk about LLMs and agents, covered what Anthropic an
 
 ## What I’d do differently
 
-**I’d say clearly that AI is only one way to fix a manual process.** Not mentioning plain old software was a mistake. When you ask executives in non-tech businesses to start from their problems, a lot of what comes up doesn’t need AI at all. A simple, rules-based system is often cheaper, faster to build, and easier to trust.
+**I’d say clearly that AI is only one way to fix a manual process.** Not mentioning plain old software was a mistake. When you start from problems instead of technology, a lot of what comes up doesn’t need AI at all. A simple, rules-based system is often cheaper, faster to build, and easier to trust.
 
 Next time, I’d have teams ask one question before picking a tool: can you write down the rules? If you can, start with traditional software. If you can’t, choosing between machine learning, language models, and agents deserves its own essay.
 
@@ -102,6 +102,6 @@ Next time, I’d have teams ask one question before picking a tool: can you writ
 
 The workshop’s title was about cutting-edge technology, but the most useful thing I brought was timeless: the engineering mindset. Define the problem, decide how to measure improvement, and pick the simplest solution.
 
-The hardest part wasn’t finding a use for AI. It was turning a vague complaint into a clear problem, and assigning it both a number and an owner. AI can’t decide which problem matters most to your business, but the people in the room could, once they had a process for it.
+The hardest part wasn’t finding a use for AI. It was turning an everyday frustration into a clear problem, and assigning it both a number and an owner. AI can’t decide which problem matters most to your business. The people in the room can.
 
 As software and AI eat the world, building things keeps getting cheaper. Knowing exactly what to build, and why, becomes the valuable part. Engineers practice that every day, but you don’t need an engineering title to put it into practice. To start, all you need is one clearly defined problem, one owner, and one metric.
