@@ -64,13 +64,14 @@ async function defaultLoadEmbedder(onProgress?: (pct: number) => void): Promise<
   env.allowLocalModels = false;
   const extractor = await pipeline('feature-extraction', MODEL, {
     progress_callback: (p) => {
-      const pct = readDownloadProgress(p as RawProgress);
+      const pct = readDownloadProgress(p);
       if (onProgress && pct !== null) onProgress(pct);
     },
   });
   return async (text: string) => {
     const out = await extractor(text, { pooling: 'mean', normalize: true });
-    return out.data as Float32Array;
+    if (!(out.data instanceof Float32Array)) throw new Error('expected a float32 embedding');
+    return out.data;
   };
 }
 

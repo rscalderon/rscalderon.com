@@ -35,7 +35,8 @@ export function parseEssay(slug: string, raw: string): Essay {
     // Passing options turns off gray-matter's cache, which hides an error the second time.
     file = matter(raw, {});
   } catch (error) {
-    throw fail(`the settings at the top are not valid YAML (${(error as Error).message})`, error);
+    const reason = error instanceof Error ? error.message : String(error);
+    throw fail(`the settings at the top are not valid YAML (${reason})`, error);
   }
 
   const text = (field: 'title' | 'summary') => {

@@ -17,10 +17,12 @@ function makeFakeWorker() {
 
   const handle: WorkerHandle = {
     postMessage: (message) => sent.push(message),
-    addEventListener: ((type: 'message' | 'error', listener: MessageListener | (() => void)) => {
-      if (type === 'message') onMessage = listener as MessageListener;
-      else onError = listener as () => void;
-    }) as WorkerHandle['addEventListener'],
+    addEventListener: (
+      ...[type, listener]: ['message', MessageListener] | ['error', () => void]
+    ) => {
+      if (type === 'message') onMessage = listener;
+      else onError = listener;
+    },
     terminate: () => {
       terminated = true;
     },
@@ -29,7 +31,7 @@ function makeFakeWorker() {
   return {
     handle,
     sent,
-    reply: (message: WorkerToMain) => onMessage?.({ data: message } as MessageEvent<WorkerToMain>),
+    reply: (message: WorkerToMain) => onMessage?.(new MessageEvent('message', { data: message })),
     crash: () => onError?.(),
     isTerminated: () => terminated,
   };

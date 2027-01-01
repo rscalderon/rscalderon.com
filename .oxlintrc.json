@@ -23,6 +23,9 @@
     "typescript/no-unnecessary-type-constraint": "error",
     "typescript/no-unsafe-function-type": "error",
 
+    // Casts hide real type errors. `as const` is still allowed.
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
+
     // Warnings: reported, but they don't fail `pnpm build`.
     "import/no-anonymous-default-export": "warn",
     "nextjs/no-img-element": "warn",

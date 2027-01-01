@@ -67,22 +67,22 @@ describe('Terminal', () => {
   it('shows a ghost completion for a command prefix and accepts it with Tab', async () => {
     const user = userEvent.setup();
     render(<Terminal onClose={vi.fn()} />);
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('textbox');
     await user.type(input, 'he');
     expect(screen.getByText('lp')).toBeInTheDocument(); // ghost remainder of "help"
 
     await user.keyboard('{Tab}');
-    expect(input.value).toBe('help');
+    expect(input).toHaveValue('help');
     expect(screen.queryByText('lp')).not.toBeInTheDocument(); // nothing left to suggest
   });
 
   it('accepts the ghost completion with ArrowRight at the end of the line', async () => {
     const user = userEvent.setup();
     render(<Terminal onClose={vi.fn()} />);
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('textbox');
     await user.type(input, 'tr'); // prefix of "travel"
     await user.keyboard('{ArrowRight}');
-    expect(input.value).toBe('travel');
+    expect(input).toHaveValue('travel');
   });
 
   it('submits the typed text on Enter without auto-accepting the suggestion', async () => {

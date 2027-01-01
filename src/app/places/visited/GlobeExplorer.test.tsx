@@ -9,7 +9,7 @@ vi.mock('./Globe', () => ({ default: () => <div data-testid="globe" /> }));
 
 beforeEach(() => {
   // Reduced motion → the count-up renders final values immediately (deterministic).
-  window.matchMedia = ((query: string) => ({
+  window.matchMedia = (query) => ({
     matches: true,
     media: query,
     onchange: null,
@@ -18,7 +18,7 @@ beforeEach(() => {
     addListener: () => {},
     removeListener: () => {},
     dispatchEvent: () => false,
-  })) as unknown as typeof window.matchMedia;
+  });
 });
 
 describe('GlobeExplorer', () => {

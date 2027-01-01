@@ -10,7 +10,7 @@ if (typeof Element !== 'undefined' && !Element.prototype.scrollTo) {
 
 // jsdom has no matchMedia; components query prefers-reduced-motion / color-scheme.
 if (typeof window !== 'undefined' && !window.matchMedia) {
-  window.matchMedia = ((query: string) => ({
+  window.matchMedia = (query) => ({
     matches: false,
     media: query,
     onchange: null,
@@ -19,5 +19,5 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
     addListener: () => {},
     removeListener: () => {},
     dispatchEvent: () => false,
-  })) as unknown as typeof window.matchMedia;
+  });
 }

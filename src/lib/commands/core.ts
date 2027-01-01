@@ -42,9 +42,9 @@ const linksCmd: Command = {
   name: 'links',
   description: 'where to find me',
   run: (ctx) =>
-    ctx.links.map((l) => [
-      { text: l.label.padEnd(10), tone: 'normal' as Tone },
-      { text: l.handle, href: l.href, tone: 'accent' as Tone },
+    ctx.links.map((l): Line => [
+      { text: l.label.padEnd(10), tone: 'normal' },
+      { text: l.handle, href: l.href, tone: 'accent' },
     ]),
 };
 
