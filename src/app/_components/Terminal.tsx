@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { links } from '@/lib/links';
+import { openInNewTab } from '@/lib/open-in-new-tab';
 import {
   REGISTRY,
   COMMAND_META,
@@ -112,7 +113,7 @@ export default function Terminal({ onClose, seed = '' }: { onClose: () => void; 
         persistTheme(t);
       },
       clear: () => setHistory([]),
-      open: (url) => window.open(url, '_blank', 'noopener,noreferrer'),
+      open: openInNewTab,
     }),
     [],
   );

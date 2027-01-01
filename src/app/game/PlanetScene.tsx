@@ -5,6 +5,7 @@ import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls, Float, Html, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 import Link from 'next/link';
+import { openInNewTab } from '@/lib/open-in-new-tab';
 import { ACTIVE_ANGLE, BEACONS } from './beacons';
 
 /* ------------------------------------------------------------------ *
@@ -436,7 +437,7 @@ export default function PlanetScene() {
     const href = BEACONS[i]?.href;
     if (!href) return;
     if (href.startsWith('/')) window.location.href = href;
-    else window.open(href, '_blank', 'noopener,noreferrer');
+    else openInNewTab(href);
   };
 
   const walkTo = (worldPoint: THREE.Vector3) => {
