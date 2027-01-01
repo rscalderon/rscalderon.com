@@ -13,7 +13,7 @@ I’ve worked in management consulting and as a chief of staff, so I’ve spent 
 1. **Talk about problems, not about AI.** I spent one slide on what AI is and the rest on what it can solve.
 2. **Keep it dead simple.** Somebody with zero coding and AI knowledge should be able to follow it.
 3. **Answer questions in the order they come up.** If someone is worried about their data, they aren’t listening to your forecasting example.
-4. **Back up every claim with a comparable company.** For a food manufacturer, that means Bimbo Bakeries USA and Alpina, not Google.
+4. **Back up every claim with a comparable company.** That meant Bimbo Bakeries USA and Alpina, not Google.
 
 So what were the questions I anticipated?
 
