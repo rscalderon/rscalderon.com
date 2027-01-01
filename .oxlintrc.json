@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "nextjs", "import", "jsx-a11y"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    // The rest of what eslint-config-next (core-web-vitals + typescript) enabled,
+    // which oxlint keeps outside its default "correctness" category.
+    "no-array-constructor": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "react/display-name": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/no-unescaped-entities": "error",
+    "react/require-render-return": "error",
+    "react/rules-of-hooks": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+
+    // Warnings: reported, but they don't fail `pnpm build`.
+    "import/no-anonymous-default-export": "warn",
+    "nextjs/no-img-element": "warn",
+    "no-unused-expressions": "warn",
+    "no-unused-vars": "warn",
+    "react/exhaustive-deps": "warn",
+
+    // "correctness" rules eslint-config-next did not enable and existing code doesn't follow.
+    "jsx-a11y/click-events-have-key-events": "off",
+    "jsx-a11y/no-noninteractive-tabindex": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "react/refs": "off",
+    "react/set-state-in-effect": "off",
+    "unicorn/no-useless-spread": "off"
+  }
+}
