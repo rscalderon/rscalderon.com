@@ -54,7 +54,9 @@ export default function GlobeExplorer() {
   return (
     <main className="flex h-full min-h-0 w-full max-w-[960px] flex-col items-center gap-10 pb-8">
       <header className="flex flex-col items-center gap-4">
-        <h1 className="text-xl font-semibold tracking-tight text-[var(--fg)]">Where I&apos;ve been</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-[var(--fg)]">
+          Where I&apos;ve been
+        </h1>
 
         <dl className="flex gap-10 text-center" aria-label="travel summary">
           <div className="flex flex-col gap-1">
@@ -62,11 +64,15 @@ export default function GlobeExplorer() {
             <dd className="text-2xl font-semibold tabular-nums">{places}</dd>
           </div>
           <div className="flex flex-col gap-1">
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">Countries</dt>
+            <dt className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
+              Countries
+            </dt>
             <dd className="text-2xl font-semibold tabular-nums">{countries}</dd>
           </div>
           <div className="flex flex-col gap-1">
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">Continents</dt>
+            <dt className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
+              Continents
+            </dt>
             <dd className="text-2xl font-semibold tabular-nums">{continents}</dd>
           </div>
         </dl>
@@ -89,7 +95,9 @@ export default function GlobeExplorer() {
                 {p.city}
                 <span className="sr-only">, {p.country}</span>
                 {p.home && (
-                  <span className="ml-1.5 text-[10px] uppercase tracking-wider text-[var(--muted)]">home</span>
+                  <span className="ml-1.5 text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                    home
+                  </span>
                 )}
               </button>
             </li>

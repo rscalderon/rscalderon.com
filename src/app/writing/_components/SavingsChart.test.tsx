@@ -6,7 +6,9 @@ import { saving } from './SavingsChart';
 
 describe('SavingsChart', () => {
   it('draws the essay’s savings table, with labels that match the curve', () => {
-    const { container } = render(<EssayBody markdown={getEssay('cut-your-github-actions-bill')!.body} />);
+    const { container } = render(
+      <EssayBody markdown={getEssay('cut-your-github-actions-bill')!.body} />,
+    );
     expect(container.querySelectorAll('.savings polyline')).toHaveLength(1);
 
     const points = [...container.querySelectorAll('.savings .point')].map((point) => [
@@ -22,16 +24,23 @@ describe('SavingsChart', () => {
 
   it('gives screen readers the table and hides the drawing', () => {
     const { container } = render(
-      <EssayBody markdown={'| GitHub bill | Net saving |\n| - | - |\n| $43 | break-even |\n| $100 | ~48% |'} />,
+      <EssayBody
+        markdown={'| GitHub bill | Net saving |\n| - | - |\n| $43 | break-even |\n| $100 | ~48% |'}
+      />,
     );
     const table = within(screen.getByRole('table'));
-    expect(table.getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['GitHub bill', 'Net saving']);
+    expect(table.getAllByRole('columnheader').map((th) => th.textContent)).toEqual([
+      'GitHub bill',
+      'Net saving',
+    ]);
     expect(table.getByRole('row', { name: '$100 ~48%' })).toBeInTheDocument();
     expect(container.querySelector('.savings .plot')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('leaves any other table of percentages as a table', () => {
-    const { container } = render(<EssayBody markdown={'| Team | Saving |\n| - | - |\n| Web | ~48% |'} />);
+    const { container } = render(
+      <EssayBody markdown={'| Team | Saving |\n| - | - |\n| Web | ~48% |'} />,
+    );
     expect(container.querySelector('.savings')).toBeNull();
     expect(screen.getByRole('region', { name: 'Table' })).toBeInTheDocument();
   });

@@ -6,7 +6,11 @@ import { formatDate, getEssays } from '@/lib/writing';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = pageMetadata(`Writing — ${shortName}`, `Essays by ${shortName}.`, '/writing');
+export const metadata: Metadata = pageMetadata(
+  `Writing — ${shortName}`,
+  `Essays by ${shortName}.`,
+  '/writing',
+);
 
 export default function WritingPage() {
   return (

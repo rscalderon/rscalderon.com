@@ -31,10 +31,10 @@ export default function Marquee({ variant }: MarqueeProps) {
   }
 
   return (
-    <section className='space-y-5 w-[50vw]'>
-      <h2 className='text-xl'>{marqueeHeader}</h2>
-      <div className='overflow-hidden'>
-        <div className='imagecarousel'>
+    <section className="space-y-5 w-[50vw]">
+      <h2 className="text-xl">{marqueeHeader}</h2>
+      <div className="overflow-hidden">
+        <div className="imagecarousel">
           {marqueeContent.map(({ id, src, alt, w }) => (
             <Image
               key={id + 1}

@@ -9,9 +9,7 @@ import logoPenn from '../../public/study/UniversityofPennsylvania-logo.png';
 import logoBerkeley from '../../public/study/UC-Berkeley-logo.png';
 import logoCMU from '../../public/study/CMU-logo.png';
 
-export type MarqueeContent =
-  | typeof workMarqueeContent
-  | typeof studyMarqueeContent;
+export type MarqueeContent = typeof workMarqueeContent | typeof studyMarqueeContent;
 
 export const workMarqueeContent = [
   {

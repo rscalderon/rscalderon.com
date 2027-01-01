@@ -16,14 +16,31 @@ describe('travel data', () => {
 
   it('includes the seven newly added countries', () => {
     const countries = new Set(PLACES.map((p) => p.country));
-    for (const c of ['Costa Rica', 'Nicaragua', 'Honduras', 'Portugal', 'Bahamas', 'Ecuador', 'Singapore']) {
+    for (const c of [
+      'Costa Rica',
+      'Nicaragua',
+      'Honduras',
+      'Portugal',
+      'Bahamas',
+      'Ecuador',
+      'Singapore',
+    ]) {
       expect(countries.has(c)).toBe(true);
     }
   });
 
   it('includes the eight Thailand islands and beaches', () => {
     const cities = new Set(PLACES.map((p) => p.city));
-    for (const c of ['Koh Tao', 'Koh Samui', 'Koh Lanta', 'Phuket', 'Krabi', 'Railay Beach', 'Koh Phi Phi', 'Koh Pha Ngan']) {
+    for (const c of [
+      'Koh Tao',
+      'Koh Samui',
+      'Koh Lanta',
+      'Phuket',
+      'Krabi',
+      'Railay Beach',
+      'Koh Phi Phi',
+      'Koh Pha Ngan',
+    ]) {
       expect(cities.has(c)).toBe(true);
     }
   });

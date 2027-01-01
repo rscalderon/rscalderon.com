@@ -1,4 +1,10 @@
-export type Continent = 'North America' | 'South America' | 'Europe' | 'Asia' | 'Africa' | 'Oceania';
+export type Continent =
+  | 'North America'
+  | 'South America'
+  | 'Europe'
+  | 'Asia'
+  | 'Africa'
+  | 'Oceania';
 
 export type Place = {
   /** Display label — a specific city or place, e.g. "Mexico City". (City-states like "Singapore" are both city and country.) */

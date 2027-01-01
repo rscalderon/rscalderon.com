@@ -15,33 +15,31 @@ export async function drawShareImage(heading: string, footer: string) {
   geist.write('xxxx', geist.indexOf('GPOS'), 'latin1');
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        padding: 80,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        background: '#fafaf9',
+        fontFamily: 'Geist',
+      }}
+    >
       <div
         style={{
-          width: '100%',
-          height: '100%',
-          padding: 80,
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          background: '#fafaf9',
-          fontFamily: 'Geist',
+          color: '#1b1b19',
+          fontSize: headingSize(heading),
+          lineHeight: 1.1,
+          letterSpacing: '-0.036em',
+          textWrap: 'balance',
         }}
       >
-        <div
-          style={{
-            color: '#1b1b19',
-            fontSize: headingSize(heading),
-            lineHeight: 1.1,
-            letterSpacing: '-0.036em',
-            textWrap: 'balance',
-          }}
-        >
-          {heading}
-        </div>
-        <div style={{ color: '#66665f', fontSize: 32 }}>{footer}</div>
+        {heading}
       </div>
-    ),
+      <div style={{ color: '#66665f', fontSize: 32 }}>{footer}</div>
+    </div>,
     { ...size, fonts: [{ name: 'Geist', data: geist, weight: 600 }] },
   );
 }

@@ -35,8 +35,7 @@ export const knowledge: Entry[] = [
       'who is rodrigo',
       'what is your name',
     ],
-    answer:
-      `I'm ${shortName} — a Full-Stack AI Engineer based in Miami. I build AI-powered products end to end, from streaming backends and data pipelines to polished web and mobile front ends. Before engineering I was a management consultant and a chief of staff, so I tend to think about the product and the business around it together.`,
+    answer: `I'm ${shortName} — a Full-Stack AI Engineer based in Miami. I build AI-powered products end to end, from streaming backends and data pipelines to polished web and mobile front ends. Before engineering I was a management consultant and a chief of staff, so I tend to think about the product and the business around it together.`,
   },
   {
     id: 'role',
@@ -100,7 +99,11 @@ export const knowledge: Entry[] = [
   },
   {
     id: 'codesmith',
-    questions: ['tell me about Codesmith', 'what did you do at Codesmith', 'what is CS Engineering'],
+    questions: [
+      'tell me about Codesmith',
+      'what did you do at Codesmith',
+      'what is CS Engineering',
+    ],
     answer:
       'At CS Engineering (Codesmith) I was a software engineer — I cut about 80% of the modal code in an RBAC admin dashboard, migrated the Codesmith public site (200k+ annual visitors) from class to functional React, and raised test coverage with Jest and React Testing Library in CI.',
   },

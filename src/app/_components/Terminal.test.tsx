@@ -113,7 +113,10 @@ describe('Terminal — smart fallback (ask-as-default)', () => {
   });
 
   it('answers plain-English input once the model is ready', async () => {
-    askAnswer.mockResolvedValue({ kind: 'answer', line: [{ text: 'I build AI products end to end.' }] });
+    askAnswer.mockResolvedValue({
+      kind: 'answer',
+      line: [{ text: 'I build AI products end to end.' }],
+    });
     const user = userEvent.setup();
     render(<Terminal onClose={vi.fn()} />);
     await waitFor(() => expect(askInit).toHaveBeenCalled());

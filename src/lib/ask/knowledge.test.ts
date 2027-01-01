@@ -18,7 +18,10 @@ describe('knowledge base', () => {
     for (const e of knowledge) {
       expect(e.id, 'id').toBeTruthy();
       expect(e.questions.length, `${e.id} questions`).toBeGreaterThan(0);
-      expect(e.questions.every((q) => q.trim().length > 0), `${e.id} blank question`).toBe(true);
+      expect(
+        e.questions.every((q) => q.trim().length > 0),
+        `${e.id} blank question`,
+      ).toBe(true);
       expect(answerText(e.answer).trim().length, `${e.id} answer`).toBeGreaterThan(0);
     }
   });
@@ -51,7 +54,12 @@ describe('knowledge base', () => {
     const essays = answer.find((s) => s.text.toLowerCase() === 'essays');
     expect(essays?.href).toBe('/writing');
     // The old copy said "Run the `writing` command" — that command no longer exists.
-    expect(answer.map((s) => s.text).join('').toLowerCase()).not.toContain('command');
+    expect(
+      answer
+        .map((s) => s.text)
+        .join('')
+        .toLowerCase(),
+    ).not.toContain('command');
   });
 
   it('never sends anyone to Medium', () => {

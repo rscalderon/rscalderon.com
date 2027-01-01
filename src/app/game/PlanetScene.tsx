@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  type ReactNode,
-  type MutableRefObject,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { type ReactNode, type MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls, Float, Html, Stars } from '@react-three/drei';
 import * as THREE from 'three';
@@ -81,11 +74,9 @@ const AXIS_Y = new THREE.Vector3(0, 1, 0);
 const BEACON_DIRS = BEACONS.map((b) => new THREE.Vector3(...b.dir).normalize());
 
 const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const easeInOut = (t: number) =>
-  t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
 type Tween = { from: THREE.Quaternion; to: THREE.Quaternion; t: number; dur: number };
 
@@ -124,7 +115,15 @@ function OnSurface({
   );
 }
 
-function Tree({ palette, scale = 1, spin = 0 }: { palette: Palette; scale?: number; spin?: number }) {
+function Tree({
+  palette,
+  scale = 1,
+  spin = 0,
+}: {
+  palette: Palette;
+  scale?: number;
+  spin?: number;
+}) {
   return (
     <group scale={scale} rotation={[0, spin, 0]}>
       <mesh position={[0, 0.045, 0]}>
@@ -184,7 +183,11 @@ function Astro({ palette }: { palette: Palette }) {
       </mesh>
       <mesh position={[0.03, 0.28, 0]}>
         <sphereGeometry args={[0.012, 10, 10]} />
-        <meshStandardMaterial color={palette.beacon} emissive={palette.beacon} emissiveIntensity={1.2} />
+        <meshStandardMaterial
+          color={palette.beacon}
+          emissive={palette.beacon}
+          emissiveIntensity={1.2}
+        />
       </mesh>
       {/* feet */}
       <mesh position={[-0.03, 0.02, -0.01]}>
@@ -243,7 +246,11 @@ function Beacon({
     <group>
       <mesh position={[0, 0.13, 0]}>
         <cylinderGeometry args={[0.004, 0.004, 0.26, 4]} />
-        <meshStandardMaterial color={palette.beacon} emissive={palette.beacon} emissiveIntensity={0.4} />
+        <meshStandardMaterial
+          color={palette.beacon}
+          emissive={palette.beacon}
+          emissiveIntensity={0.4}
+        />
       </mesh>
       <Float speed={2.2} rotationIntensity={1.1} floatIntensity={0.7}>
         <mesh
@@ -389,7 +396,12 @@ function World({
           }}
         >
           <icosahedronGeometry args={[R, 4]} />
-          <meshStandardMaterial color={palette.planet} flatShading roughness={0.85} metalness={0.05} />
+          <meshStandardMaterial
+            color={palette.planet}
+            flatShading
+            roughness={0.85}
+            metalness={0.05}
+          />
         </mesh>
 
         {trees.map((p, i) => {
@@ -484,10 +496,17 @@ export default function PlanetScene() {
 
         <mesh>
           <sphereGeometry args={[1.22, 32, 32]} />
-          <meshBasicMaterial color={palette.beacon} transparent opacity={0.05} side={THREE.BackSide} />
+          <meshBasicMaterial
+            color={palette.beacon}
+            transparent
+            opacity={0.05}
+            side={THREE.BackSide}
+          />
         </mesh>
 
-        {palette.stars && <Stars radius={60} depth={25} count={1400} factor={2.4} fade speed={0.4} />}
+        {palette.stars && (
+          <Stars radius={60} depth={25} count={1400} factor={2.4} fade speed={0.4} />
+        )}
 
         <World
           palette={palette}
@@ -503,7 +522,12 @@ export default function PlanetScene() {
           onOpen={open}
         />
 
-        <OrbitControls enableRotate={false} enableZoom={false} enablePan={false} target={CAM_TARGET} />
+        <OrbitControls
+          enableRotate={false}
+          enableZoom={false}
+          enablePan={false}
+          target={CAM_TARGET}
+        />
       </Canvas>
 
       {/* ---- overlay UI (plain DOM, not 3D) ---- */}

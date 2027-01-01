@@ -35,10 +35,7 @@ const opensTab = (
 const about: Command = {
   name: 'about',
   description: 'who I am',
-  run: () => [
-    line('Rodrigo S. Calderon — Full-Stack AI Engineer, based in Miami.'),
-    line(bio),
-  ],
+  run: () => [line('Rodrigo S. Calderon — Full-Stack AI Engineer, based in Miami.'), line(bio)],
 };
 
 const linksCmd: Command = {
@@ -51,7 +48,12 @@ const linksCmd: Command = {
     ]),
 };
 
-const contact = opensTab('contact', 'save my details', 'Opening my contact card', () => '/contact-info');
+const contact = opensTab(
+  'contact',
+  'save my details',
+  'Opening my contact card',
+  () => '/contact-info',
+);
 
 const theme: Command = {
   name: 'theme',
@@ -101,17 +103,13 @@ const help: Command = {
   },
 };
 
-const travel = opensTab('travel', "places I've visited", "Opening where I've traveled", () => '/places/visited');
+const travel = opensTab(
+  'travel',
+  "places I've visited",
+  "Opening where I've traveled",
+  () => '/places/visited',
+);
 
 const game = opensTab('game', 'explore my work', 'Launching the planet', () => '/game');
 
-export const coreCommands: Command[] = [
-  help,
-  about,
-  linksCmd,
-  contact,
-  theme,
-  clear,
-  travel,
-  game,
-];
+export const coreCommands: Command[] = [help, about, linksCmd, contact, theme, clear, travel, game];
