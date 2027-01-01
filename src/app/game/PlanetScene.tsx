@@ -5,7 +5,7 @@ import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls, Float, Html, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 import Link from 'next/link';
-import { links } from '@/lib/links';
+import { ACTIVE_ANGLE, BEACONS } from './beacons';
 
 /* ------------------------------------------------------------------ *
  * THROWAWAY PROTOTYPE — walk a little astronaut around a tiny planet.
@@ -44,23 +44,9 @@ const PALETTE: Palette = {
   stars: true,
 };
 
-const BEACONS: { label: string; href: string; dir: [number, number, number] }[] = [
-  ...links.map((l, i) => ({
-    label: l.label,
-    href: l.href,
-    dir: [
-      [0.25, 0.55, 0.8],
-      [-0.85, 0.18, 0.45],
-      [0.6, -0.1, -0.78],
-    ][i] as [number, number, number],
-  })),
-  { label: 'Contact', href: '/contact-info', dir: [-0.4, -0.55, 0.6] },
-];
-
 const R = 1; // planet radius
 const PITCH_SPEED = 1.1; // rad/s walking forward/back
 const YAW_SPEED = 1.3; // rad/s turning
-const ACTIVE_ANGLE = 0.5; // rad (~29°); a beacon this close to the pole is "reachable"
 
 // Third-person follow cam — tweak these two to re-frame the shot.
 const CAM_POS: [number, number, number] = [0, 1.55, 1.95]; // above + behind the back
