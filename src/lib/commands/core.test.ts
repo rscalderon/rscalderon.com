@@ -29,7 +29,7 @@ describe('core commands', () => {
       .map((s) => s.text)
       .join('\n');
     expect(text).toContain(
-      'I’m Rodrigo Samour Calderon, an AI Engineer based in Miami. I’m the Application Lead at OutRival, and before that I was a product engineer at Wander, a founding engineer at Tatem (acquired by Wander), and a founding engineer at Aria Music. Previously, I was a management consultant at EY-Parthenon and a chief of staff to the CEO at Lactolac.',
+      'I’m an AI Engineer based in Miami and the Application Lead at OutRival, and before that I was a product engineer at Wander, a founding engineer at Tatem (acquired by Wander), and a founding engineer at Aria Music. Previously, I was a management consultant at EY-Parthenon and a chief of staff to the CEO at Lactolac.',
     );
   });
 
