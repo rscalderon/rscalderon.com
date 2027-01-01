@@ -148,7 +148,7 @@ export const knowledge: Entry[] = [
       'are you an AI engineer',
     ],
     answer:
-      'AI is the through-line of my work. I build with coding agents (Claude Code, Codex, Cursor), the Model Context Protocol, and the Vercel AI SDK; I write evals and instrument observability with Braintrust; and I have shipped ML in production, like swapping an LLM-as-judge evaluator for a faster XGBoost model. This page itself runs a small model in your browser to answer you.',
+      'AI is the through-line of my work. I build with coding agents (Claude Code, Codex, Cursor), the Model Context Protocol, and the Vercel AI SDK; I write evals and instrument observability with Braintrust; and I have shipped ML in production, like swapping an LLM-as-judge evaluator for a faster XGBoost model. This site itself runs a small model in your browser to answer questions.',
   },
   {
     id: 'writing',

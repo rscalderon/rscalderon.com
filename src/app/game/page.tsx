@@ -4,6 +4,7 @@ import GameClient from './GameClient';
 export const metadata: Metadata = {
   title: 'Explore — Rodrigo S. Calderon',
   description: 'A tiny planet you can explore.',
+  alternates: { canonical: '/game' },
 };
 
 // Prototype route. The 3D scene is client-only and lazy-loaded inside GameClient,

@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { FULL_NAME, feedLink, siteImage } from '@/lib/site';
 import { formatDate, getEssays } from '@/lib/writing';
 
 export const dynamic = 'force-static';
 
 const title = 'Writing — Rodrigo S. Calderon';
-const description = 'Essays by Rodrigo S. Calderon.';
+const description = `Essays by ${FULL_NAME} on AI, software engineering and putting both to work in a business.`;
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/writing' },
-  openGraph: { title, description, url: '/writing', type: 'website' },
+  alternates: { canonical: '/writing', types: feedLink },
+  openGraph: { title, description, url: '/writing', type: 'website', images: siteImage },
 };
 
 export default function WritingPage() {

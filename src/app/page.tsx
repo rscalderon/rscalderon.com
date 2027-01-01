@@ -1,12 +1,20 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import CommandLayer from './_components/CommandLayer';
+import JsonLd from './_components/JsonLd';
 import { links } from '@/lib/links';
+import { feedLink, homeSchema } from '@/lib/site';
 
 export const dynamic = 'force-static';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/', types: feedLink },
+};
 
 export default function Home() {
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center gap-[18px] p-8 text-center">
+      <JsonLd data={homeSchema()} />
       <p className="rsc-rise text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]" style={{ animationDelay: '0.05s' }}>
         Miami
       </p>

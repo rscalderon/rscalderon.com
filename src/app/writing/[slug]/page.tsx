@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '../../_components/JsonLd';
+import { FULL_NAME, NAME, essaySchema, feedLink } from '@/lib/site';
 import { formatDate, getEssay, getEssays } from '@/lib/writing';
 import EssayBody from '../_components/EssayBody';
 import { contentType, size } from './opengraph-image';
@@ -23,14 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: feedLink },
     openGraph: {
       title: essay.title,
       description,
       url,
       type: 'article',
       publishedTime: essay.date,
-      authors: ['Rodrigo S. Calderon'],
+      authors: [FULL_NAME],
       // Next would find opengraph-image.tsx by itself, but without this essay's alt text.
       images: [{ url: `${url}/opengraph-image`, ...size, type: contentType, alt: essay.title }],
     },
@@ -46,6 +48,7 @@ export default async function EssayPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={essaySchema(essay)} />
       <Link href="/writing" className={`${link} text-[14px] text-[var(--soft)]`}>
         Writing
       </Link>
@@ -53,7 +56,11 @@ export default async function EssayPage({ params }: Props) {
         {essay.title}
       </h1>
       <p className="mb-11 text-[14px] text-[var(--soft)]">
-        <time dateTime={essay.date}>{formatDate(essay.date)}</time>, {essay.minutes} min read
+        By{' '}
+        <Link href="/about" rel="author" className={link}>
+          {NAME}
+        </Link>
+        , <time dateTime={essay.date}>{formatDate(essay.date)}</time>, {essay.minutes} min read
       </p>
       <EssayBody markdown={essay.body} />
       <footer className="mt-[72px] flex justify-between gap-4 border-t border-[var(--line)] pt-5 text-[14px] text-[var(--soft)]">

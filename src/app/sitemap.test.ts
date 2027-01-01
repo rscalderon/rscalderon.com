@@ -3,12 +3,10 @@ import { getEssays } from '@/lib/writing';
 import sitemap from './sitemap';
 
 describe('sitemap', () => {
-  it('lists home, contact-info, places/visited and the writing section', () => {
-    const urls = sitemap().map((e) => e.url);
-    expect(urls.some((u) => u.endsWith('/writing'))).toBe(true);
-    expect(urls.some((u) => u.endsWith('/contact-info'))).toBe(true);
-    expect(urls.some((u) => u.endsWith('/places/visited'))).toBe(true);
-    expect(urls.some((u) => !u.endsWith('/contact-info') && !u.endsWith('/places/visited') && !u.includes('/writing'))).toBe(true);
+  it('lists home, about, writing and places/visited, but not the page robots.txt blocks', () => {
+    const paths = sitemap().map((e) => new URL(e.url).pathname);
+    expect(paths).toEqual(expect.arrayContaining(['/', '/about', '/writing', '/places/visited']));
+    expect(paths).not.toContain('/contact-info');
   });
 
   it('lists every essay', () => {

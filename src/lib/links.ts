@@ -14,6 +14,11 @@ export const links: Link[] = [
     handle: 'rscalderon.com/writing',
   },
   {
+    label: 'About',
+    href: '/about',
+    handle: 'rscalderon.com/about',
+  },
+  {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/rodrigosamourcalderon/',
     handle: '/in/rodrigosamourcalderon',

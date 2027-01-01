@@ -1,20 +1,17 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 import { getEssays } from '@/lib/writing';
 
+// /contact-info is left out because robots.txt blocks it. Only essays have a real date:
+// stamping the rest with the build time teaches Google to ignore the dates.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rscalderon.com';
-  const lastModified = new Date();
+  const essays = getEssays();
 
   return [
-    { url: baseUrl, lastModified, changeFrequency: 'monthly', priority: 1 },
-    { url: `${baseUrl}/contact-info`, lastModified, changeFrequency: 'yearly', priority: 0.5 },
-    { url: `${baseUrl}/places/visited`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/writing`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
-    ...getEssays().map(({ slug, date }) => ({
-      url: `${baseUrl}/writing/${slug}`,
-      lastModified: new Date(date),
-      changeFrequency: 'yearly' as const,
-      priority: 0.7,
-    })),
+    { url: SITE_URL },
+    { url: `${SITE_URL}/about` },
+    { url: `${SITE_URL}/writing`, lastModified: essays[0]?.date },
+    ...essays.map(({ slug, date }) => ({ url: `${SITE_URL}/writing/${slug}`, lastModified: date })),
+    { url: `${SITE_URL}/places/visited` },
   ];
 }

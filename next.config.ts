@@ -3,7 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Redirect the legacy /globe path to its new home so existing links survive.
   async redirects() {
-    return [{ source: '/globe', destination: '/places/visited', permanent: true }];
+    return [
+      { source: '/globe', destination: '/places/visited', permanent: true },
+      // Vercel serves the whole site at this address too, and search engines would see two copies.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'rscalderon-splash.vercel.app' }],
+        destination: 'https://www.rscalderon.com/:path*',
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
@@ -17,12 +26,14 @@ const nextConfig: NextConfig = {
         // Everything else — HTML documents and the non-hashed files in /public — lives at
         // a STABLE URL. Caching those for a day would mask a fresh deploy: returning
         // visitors keep the stale HTML (which references stale chunks) until the cache
-        // expires. `no-store` forces a re-fetch, so deploys are picked up immediately.
+        // expires. `max-age=0, must-revalidate` makes the browser ask every time, so deploys are
+        // picked up immediately, but lets browsers and crawlers skip the download when nothing
+        // changed. `no-store` would forbid that, and the instant back button too.
         source: '/:path((?!_next/).*)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'no-store',
+            value: 'public, max-age=0, must-revalidate',
           },
         ],
       },
