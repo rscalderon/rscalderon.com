@@ -10,6 +10,11 @@ describe('homepage', () => {
     expect(html).toMatch(/<h1[^>]*>Rodrigo S\. Calderon<\/h1>/);
   });
 
+  it('labels the name with the role', () => {
+    expect(html).toMatch(/>AI Engineer<\/p>\s*<h1/);
+    expect(html).not.toContain('Full-Stack');
+  });
+
   it('has the full name and role in the server-rendered HTML', () => {
     expect(html).toContain(
       '>I’m Rodrigo Samour Calderon, an AI Engineer based in Miami. I’m the Application Lead at OutRival.</p>',
