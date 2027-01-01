@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { coreCommands } from './core';
-import type { Command, CommandContext, Line } from './types';
+import type { Command, CommandContext } from './types';
 
 function byName(name: string): Command {
   const c = coreCommands.find((x) => x.name === name);
@@ -24,7 +24,8 @@ function makeCtx(over: Partial<CommandContext> = {}): CommandContext {
 
 describe('core commands', () => {
   it('about gives the full bio', () => {
-    const text = (byName('about').run(makeCtx(), []) as Line[])
+    const text = byName('about')
+      .run(makeCtx(), [])
       .flat()
       .map((s) => s.text)
       .join('\n');

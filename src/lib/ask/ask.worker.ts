@@ -12,11 +12,7 @@ import type { MainToWorker, WorkerToMain } from './worker-engine';
 
 const engine = createAskEngine();
 
-// In a Worker, `self` is a DedicatedWorkerGlobalScope. The project's tsconfig
-// loads only the `dom` lib (not `webworker`), under which `self.postMessage` is
-// typed as Window's — which demands a targetOrigin. Cast to the one method we use.
-const post = (message: WorkerToMain): void =>
-  (self as unknown as { postMessage(message: WorkerToMain): void }).postMessage(message);
+const post = (message: WorkerToMain): void => self.postMessage(message);
 
 async function handle(msg: MainToWorker): Promise<void> {
   if (msg.type === 'init') {

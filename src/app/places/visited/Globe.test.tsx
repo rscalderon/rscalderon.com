@@ -1,12 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import type { COBEOptions } from 'cobe';
 import Globe from './Globe';
 
 const { createGlobe, destroy } = vi.hoisted(() => {
   const destroy = vi.fn();
   const update = vi.fn();
-  return { destroy, createGlobe: vi.fn(() => ({ update, destroy })) };
+  return {
+    destroy,
+    createGlobe: vi.fn<typeof import('cobe').default>(() => ({ update, destroy })),
+  };
 });
 vi.mock('cobe', () => ({ default: createGlobe }));
 
@@ -27,7 +29,7 @@ describe('Globe', () => {
   it('creates the cobe globe with the given markers', async () => {
     render(<Globe markers={[{ location: [10, 20], size: 0.1 }]} focus={null} />);
     await vi.waitFor(() => expect(createGlobe).toHaveBeenCalled());
-    const [, opts] = createGlobe.mock.calls[0] as unknown as [HTMLCanvasElement, COBEOptions];
+    const [, opts] = createGlobe.mock.calls[0];
     expect(opts.markers).toEqual([{ location: [10, 20], size: 0.1 }]);
   });
 
