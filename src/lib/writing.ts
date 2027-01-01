@@ -25,7 +25,9 @@ export function parseEssay(slug: string, raw: string): Essay {
 
   // The filename is the URL. Anything else would need encoding, and Next answers 404 for it.
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
-    throw fail('the filename may only have lowercase letters, numbers and single hyphens, like my-new-post.md');
+    throw fail(
+      'the filename may only have lowercase letters, numbers and single hyphens, like my-new-post.md',
+    );
   }
 
   let file: matter.GrayMatterFile<string>;
@@ -38,7 +40,8 @@ export function parseEssay(slug: string, raw: string): Essay {
 
   const text = (field: 'title' | 'summary') => {
     const value = file.data[field];
-    if (typeof value !== 'string' || !value.trim()) throw fail(`"${field}" is missing or is not text`);
+    if (typeof value !== 'string' || !value.trim())
+      throw fail(`"${field}" is missing or is not text`);
     return value.trim();
   };
 
@@ -61,7 +64,9 @@ function readDate(yaml: string): string | undefined {
   if (!date) return undefined;
   const parsed = new Date(date);
   // 2026-02-30 parses as March 2, so compare the result with what was written.
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date) ? date : undefined;
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date)
+    ? date
+    : undefined;
 }
 
 function readingMinutes(markdown: string): number {
@@ -70,14 +75,25 @@ function readingMinutes(markdown: string): number {
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
-/** Every essay, newest first. */
+/**
+ * Every essay, newest first.
+ *
+ * Only runs at build time, so Turbopack need not trace `dir` into the deployed functions.
+ */
 export function getEssays(dir = ESSAYS_DIR): Essay[] {
-  const names = readdirSync(dir).filter((name) => /\.(md|markdown|mdx)$/i.test(name));
+  const names = readdirSync(/* turbopackIgnore: true */ dir).filter((name) =>
+    /\.(md|markdown|mdx)$/i.test(name),
+  );
   const misnamed = names.find((name) => !name.endsWith('.md'));
   if (misnamed) throw new Error(`${misnamed}: essay filenames must end in .md`);
 
   return names
-    .map((name) => parseEssay(name.slice(0, -'.md'.length), readFileSync(path.join(dir, name), 'utf8')))
+    .map((name) =>
+      parseEssay(
+        name.slice(0, -'.md'.length),
+        readFileSync(path.join(/* turbopackIgnore: true */ dir, name), 'utf8'),
+      ),
+    )
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
