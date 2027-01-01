@@ -15,10 +15,12 @@ describe('homepage', () => {
     expect(html).not.toContain('Full-Stack');
   });
 
-  it('has the full name and role in the server-rendered HTML', () => {
+  it('has the intro and full name in the server-rendered HTML', () => {
     expect(html).toContain(
-      '>I’m Rodrigo Samour Calderon, an AI Engineer based in Miami. I’m the Application Lead at OutRival.</p>',
+      '>I’m an AI Engineer based in Miami and the Application Lead at OutRival.</p>',
     );
+    // Only in the JSON-LD, for searches.
+    expect(html).toContain('"Rodrigo Samour Calderon"');
   });
 
   it('has JSON-LD that parses', () => {
