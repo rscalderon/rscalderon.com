@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { coreCommands } from './core';
-import type { Command, CommandContext } from './types';
+import type { Command, CommandContext, Line } from './types';
 
 function byName(name: string): Command {
   const c = coreCommands.find((x) => x.name === name);
@@ -21,8 +21,11 @@ function makeCtx(over: Partial<CommandContext> = {}): CommandContext {
 }
 
 describe('core commands', () => {
-  it('about returns at least one line', () => {
-    expect(byName('about').run(makeCtx(), []).length).toBeGreaterThan(0);
+  it('about gives the full bio', () => {
+    const text = (byName('about').run(makeCtx(), []) as Line[]).flat().map((s) => s.text).join('\n');
+    expect(text).toContain(
+      'I’m Rodrigo Samour Calderon, an AI Engineer based in Miami. I’m the Application Lead at OutRival, and before that I was a product engineer at Wander, a founding engineer at Tatem (acquired by Wander), and a founding engineer at Aria Music. Previously, I was a management consultant at EY-Parthenon and a chief of staff to the CEO at Lactolac.',
+    );
   });
 
   it('links lists each link with its href', () => {

@@ -5,5 +5,5 @@ Disallow: /contact-info
 # Allow all other paths explicitly
 Allow: /
 
-# Sitemap location (Next.js will generate this automatically)
+# Sitemap location (generated at build time by src/app/sitemap.ts)
 Sitemap: https://www.rscalderon.com/sitemap.xml

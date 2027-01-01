@@ -47,9 +47,10 @@ export default function CommandLayer() {
 
   return (
     <>
+      {/* In short windows the hint follows the page content, so it can't cover it. */}
       <button
         onClick={() => openTerminal()}
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 font-mono text-xs text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 font-mono text-xs text-[var(--muted)] transition-colors hover:text-[var(--fg)] [@media(max-height:400px)]:static [@media(max-height:400px)]:translate-x-0"
         aria-label="Open command terminal"
       >
         <span className="rounded-md border border-[var(--line)] px-1.5 py-0.5 text-[11px]">⌘ K</span>
