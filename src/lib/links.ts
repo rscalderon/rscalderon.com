@@ -9,6 +9,11 @@ export type Link = {
 
 export const links: Link[] = [
   {
+    label: 'About',
+    href: '/about',
+    handle: 'rscalderon.com/about',
+  },
+  {
     label: 'Writing',
     href: '/writing',
     handle: 'rscalderon.com/writing',

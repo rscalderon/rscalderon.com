@@ -1,20 +1,16 @@
 import { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/identity';
 import { getEssays } from '@/lib/writing';
 
+// lastModified is only given where it is true: a wrong date teaches crawlers to ignore all of them.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rscalderon.com';
-  const lastModified = new Date();
+  const essays = getEssays();
 
   return [
-    { url: baseUrl, lastModified, changeFrequency: 'monthly', priority: 1 },
-    { url: `${baseUrl}/contact-info`, lastModified, changeFrequency: 'yearly', priority: 0.5 },
-    { url: `${baseUrl}/places/visited`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/writing`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
-    ...getEssays().map(({ slug, date }) => ({
-      url: `${baseUrl}/writing/${slug}`,
-      lastModified: new Date(date),
-      changeFrequency: 'yearly' as const,
-      priority: 0.7,
-    })),
+    { url: siteUrl },
+    { url: `${siteUrl}/about` },
+    { url: `${siteUrl}/places/visited` },
+    { url: `${siteUrl}/writing`, lastModified: essays[0]?.date },
+    ...essays.map(({ slug, date }) => ({ url: `${siteUrl}/writing/${slug}`, lastModified: date })),
   ];
 }

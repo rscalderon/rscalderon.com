@@ -1,4 +1,5 @@
 import type { Command, CommandContext, CommandMeta, Line, Tone } from './types';
+import { bio } from '../identity';
 import { nextTheme } from '../theme';
 
 /** Build a single-segment line. */
@@ -36,7 +37,7 @@ const about: Command = {
   description: 'who I am',
   run: () => [
     line('Rodrigo S. Calderon — Full-Stack AI Engineer, based in Miami.'),
-    line('Experienced builder. Former management consultant at EY-Parthenon and Chief of Staff to CEOs.'),
+    line(bio),
   ],
 };
 

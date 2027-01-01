@@ -1,4 +1,5 @@
 import type { Line } from '../commands/types';
+import { shortName } from '../identity';
 import { links } from '../links';
 
 export type Entry = {
@@ -35,7 +36,7 @@ export const knowledge: Entry[] = [
       'what is your name',
     ],
     answer:
-      "I'm Rodrigo S. Calderon — a Full-Stack AI Engineer based in Miami. I build AI-powered products end to end, from streaming backends and data pipelines to polished web and mobile front ends. Before engineering I was a management consultant and a chief of staff, so I tend to think about the product and the business around it together.",
+      `I'm ${shortName} — a Full-Stack AI Engineer based in Miami. I build AI-powered products end to end, from streaming backends and data pipelines to polished web and mobile front ends. Before engineering I was a management consultant and a chief of staff, so I tend to think about the product and the business around it together.`,
   },
   {
     id: 'role',
@@ -47,7 +48,7 @@ export const knowledge: Entry[] = [
       'are you frontend or backend',
     ],
     answer:
-      "I'm a full-stack engineer with an AI focus — comfortable across the whole stack, from infrastructure and data pipelines to React and React Native interfaces. Most recently I've worked as a product engineer and as a founding engineer at early-stage startups.",
+      "I'm a full-stack engineer with an AI focus — comfortable across the whole stack, from infrastructure and data pipelines to React and React Native interfaces. I'm the Application Lead at OutRival, and before that I was a product engineer and founding engineer at startups.",
   },
   {
     id: 'location',
@@ -78,11 +79,12 @@ export const knowledge: Entry[] = [
       'where do you work now',
       'what is your latest role',
       'what are you working on',
+      'tell me about OutRival',
       'tell me about Wander',
       'what was your most recent job',
     ],
     answer:
-      'Most recently I was a Product Engineer at Wander, where I built a near-real-time clickstream analytics pipeline (Google Cloud Run, Kafka, Confluent Schema Registry, Cube), shipped onboarding and host-dashboard experiences for WanderOS, and replaced an LLM-as-judge property evaluator with an XGBoost model at roughly 10x lower latency and near-zero inference cost.',
+      "I'm the Application Lead at OutRival. Before that I was a Product Engineer at Wander, where I built a near-real-time clickstream analytics pipeline (Google Cloud Run, Kafka, Confluent Schema Registry, Cube), shipped onboarding and host-dashboard experiences for WanderOS, and replaced an LLM-as-judge property evaluator with an XGBoost model at roughly 10x lower latency and near-zero inference cost.",
   },
   {
     id: 'tatem',

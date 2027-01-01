@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { shortName } from '@/lib/identity';
+import { pageMetadata } from '@/lib/metadata';
 import GlobeExplorer from './GlobeExplorer';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: "Where I've been — Rodrigo S. Calderon",
-  description: "An interactive globe of the places I've traveled to, and where I'm based.",
-};
+export const metadata: Metadata = pageMetadata(
+  `Where I've been — ${shortName}`,
+  "An interactive globe of the places I've traveled to, and where I'm based.",
+  '/places/visited',
+);
 
 export default function GlobePage() {
   return (
