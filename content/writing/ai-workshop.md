@@ -8,7 +8,7 @@ Most executives have little patience for hype, but they’re very interested in 
 
 They tend to have the same questions. How do we use it while keeping our data safe? How can it help us make better decisions or automate manual work? And there’s the question everyone has but few ask: how do I make sure AI doesn’t make me irrelevant, and instead helps me get seen and promoted?
 
-I’ve worked in management consulting and as a chief of staff, so I’ve spent a lot of time around executives and what drives them. When I ran a workshop like this recently, that shaped four decisions:
+I’ve worked in management consulting and as a chief of staff, so I’ve seen up close what executives care about. When I ran a workshop like this recently, that shaped four decisions:
 
 1. **Talk about problems, not about AI.** I spent one slide on what AI is and the rest on what it can solve.
 2. **Keep it dead simple.** Somebody with zero coding and AI knowledge should be able to follow it.
