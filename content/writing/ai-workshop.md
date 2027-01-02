@@ -1,10 +1,10 @@
 ---
-title: How to run an AI workshop for people who don’t trust AI
+title: What I learned running an AI workshop for executives
 date: 2027-01-01
 summary: Start from problems, not technology, with a 35-minute workshop and worksheet you can copy.
 ---
 
-I recently ran an AI workshop for a large Latin American client. The executive team was skeptical of the hype, but very interested in making the most of AI.
+I recently ran an AI workshop for a large client. The executive team had little patience for hype, but was very interested in making the most of AI.
 
 They had the usual questions. How do we use it while keeping our data safe? How can it help us make better decisions or automate manual work? And there’s the question everyone has but few ask: how do I make sure AI doesn’t make me irrelevant, and instead helps me get seen and promoted?
 
@@ -19,7 +19,7 @@ So what were the questions I anticipated?
 
 ## 1. Why now?
 
-The skeptic’s best argument is a good one: if AI is improving this fast, why not wait two years and buy the better version? Let other people make mistakes we can learn from.
+The best argument for waiting is a good one: if AI is improving this fast, why not wait two years and buy the better version? Let other people make mistakes we can learn from.
 
 My preemptive answer was that you can buy the technology later, but you can’t buy the things that make it work. A year of clean data takes a year to collect. Your teams need practice using AI in their own jobs. And no vendor will ever understand your problems better than you do. So start now, and start small.
 
