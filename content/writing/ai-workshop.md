@@ -1,14 +1,14 @@
 ---
-title: What I learned running an AI workshop for executives
+title: How to run AI workshops for executives
 date: 2027-01-01
 summary: Start from problems, not technology, with a 35-minute workshop and worksheet you can copy.
 ---
 
-I recently ran an AI workshop for a large client. The executive team had little patience for hype, but was very interested in making the most of AI.
+Most executives have little patience for hype, but they’re very interested in making the most of AI.
 
-They had the usual questions. How do we use it while keeping our data safe? How can it help us make better decisions or automate manual work? And there’s the question everyone has but few ask: how do I make sure AI doesn’t make me irrelevant, and instead helps me get seen and promoted?
+They tend to have the same questions. How do we use it while keeping our data safe? How can it help us make better decisions or automate manual work? And there’s the question everyone has but few ask: how do I make sure AI doesn’t make me irrelevant, and instead helps me get seen and promoted?
 
-I’ve worked in management consulting and as a chief of staff, so I’ve spent a lot of time around executives and what drives them. That shaped four decisions:
+I’ve worked in management consulting and as a chief of staff, so I’ve spent a lot of time around executives and what drives them. When I ran a workshop like this recently, that shaped four decisions:
 
 1. **Talk about problems, not about AI.** I spent one slide on what AI is and the rest on what it can solve.
 2. **Keep it dead simple.** Somebody with zero coding and AI knowledge should be able to follow it.
@@ -52,7 +52,7 @@ My recommendation? Three rules: one clearly defined problem, one owner, and one 
 
 ## 5. Where do we start? The workshop
 
-One thing I kept wondering was how to make the hour as productive as possible. These are busy executives who lead teams of hundreds or thousands of people. They want something actionable, and a clear return right away.
+One thing I kept wondering was how to make the hour as productive as possible. Executives are busy, and many lead teams of hundreds or thousands of people. They want something actionable, and a clear return right away.
 
 As a product engineer, I think about this as time to value: how quickly does someone get something useful out of what you built? A talk on its own has terrible time to value (infinite, if nobody puts it into practice). So I added a 35-minute workshop to help teams share what they know, clearly articulate a problem, and leave with a next step.
 
@@ -74,16 +74,16 @@ The worksheet asks five questions. Here’s one filled in for a made-up furnitur
 
 ### After the workshop
 
-I polished each division’s worksheets with Claude and sent them back individually. Then I built a live site where leadership could rank their top five ideas. That gave them time to choose the one or two problems worth solving first, instead of deciding on the spot.
+Polish each division’s worksheets and send them back individually. Then give leadership a simple way to rank their top five ideas, so they have time to choose the one or two problems worth solving first, instead of deciding on the spot.
 
 ### The result
 
-I could have given a basic talk about LLMs and agents, covered what Anthropic and Google are doing, and proposed a chatbot. Instead, the company got:
+It’s easy to give a basic talk about LLMs and agents, cover what Anthropic and Google are doing, and propose a chatbot. When the workshop is done well, the company gets much more:
 
 - **Proof:** clear cases of comparable companies using AI and winning
 - **A process:** a way for each division to define its problems and plan how to solve them
 - **A next step:** something each division can do right away
-- **A portfolio:** one place for the CEO to see every project they could invest in
+- **A portfolio:** one place for leadership to see every project they could invest in
 - **Focus:** the one or two projects to double down on
 
 ## What I’d do differently
